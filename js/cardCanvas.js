@@ -1,6 +1,6 @@
 // 완성 레시피 카드를 캔버스에 그린다 → 화면에 보여 주고, 그대로 이미지로 저장한다.
 import { ART } from './art.js';
-import { INGREDIENT_BY_KIND } from './ingredients.js';
+import { INGREDIENT_BY_KIND, layerSrc } from './ingredients.js';
 import { layerPlace, TOP_BREAD } from './stack.js';
 import { wrapText } from './recipeCard.js';
 
@@ -92,19 +92,23 @@ function paintToast(bread, icons, layers, doneness, bw, sandwich = false) {
 
 /** 완성 토스트 그림만 따로 (뿌수기 화면용). 빵 그림을 못 불러오면 null */
 export async function drawToast({ layers = [], doneness = 50, sandwich = false }, width = 600) {
-  const [bread, ...icons] = await Promise.all([
+  const [bread, ...tops] = await Promise.all([
     loadImage(ART.bread),
-    ...layers.map((r) => loadImage(INGREDIENT_BY_KIND[r.kind].src)),
+    ...layers.map((r) => loadImage(layerSrc(r.kind))),
   ]);
-  return paintToast(bread, icons, layers, doneness, width, sandwich);
+  return paintToast(bread, tops, layers, doneness, width, sandwich);
 }
 
 export async function drawRecipeCard(content, { layers, doneness, sandwich = false }) {
   await loadFonts(content);
-  const [bread, ...icons] = await Promise.all([
+  // icons = 레시피 목록 옆 재료 그림, tops = 빵 위에 올린 모습 (잼은 둘이 다르다)
+  const [bread, ...imgs] = await Promise.all([
     loadImage(ART.bread),
     ...layers.map((r) => loadImage(INGREDIENT_BY_KIND[r.kind].src)),
+    ...layers.map((r) => loadImage(layerSrc(r.kind))),
   ]);
+  const icons = imgs.slice(0, layers.length);
+  const tops = imgs.slice(layers.length);
 
   // 높이를 미리 알 수 없으니 넉넉히 그리고 마지막에 잘라 낸다
   const big = document.createElement('canvas');
@@ -136,7 +140,7 @@ export async function drawRecipeCard(content, { layers, doneness, sandwich = fal
   g.lineWidth = 6;
   g.strokeStyle = COLOR.ink;
   g.stroke();
-  const toast = paintToast(bread, icons, layers, doneness, plate * 0.66, sandwich);
+  const toast = paintToast(bread, tops, layers, doneness, plate * 0.66, sandwich);
   if (toast) g.drawImage(toast, cx - toast.width / 2, cy - toast.height / 2);
   y += plate + 40;
 

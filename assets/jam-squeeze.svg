@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="200" height="150">
+  <!-- 빵 위에 지그재그로 짜 올린 딸기잼 (쌓기 · 카드 · 먹기 화면의 토스트 위에 쓴다) -->
+  <path id="j" d="M28 26 C70 8 130 8 172 26 C150 42 60 40 32 58 C60 76 140 66 170 84 C140 102 64 98 34 116 C70 134 132 132 168 124"
+        fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#j" stroke="#1d1a17" stroke-width="25"/>
+  <use href="#j" stroke="#c81e3a" stroke-width="18"/>
+  <use href="#j" stroke="#e8455c" stroke-width="9"/>
+  <!-- 반짝이는 윤기 -->
+  <path d="M52 18 C80 10 112 10 140 16 M60 62 C80 56 100 54 120 58 M70 108 C90 102 110 100 128 104"
+        fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+  <!-- 딸기 씨 -->
+  <g fill="#7a0f22">
+    <circle cx="96" cy="14" r="2.2"/><circle cx="148" cy="22" r="2"/><circle cx="74" cy="47" r="2"/>
+    <circle cx="128" cy="70" r="2.2"/><circle cx="52" cy="112" r="2"/><circle cx="112" cy="122" r="2.2"/>
+  </g>
+</svg>

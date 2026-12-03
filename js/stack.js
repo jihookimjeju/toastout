@@ -4,7 +4,7 @@
 // 재료마다 빵 너비에 대한 크기 (그림 비율이 제각각이라 눈으로 맞춘 값)
 export const LAYER_SIZE = {
   cheese: 0.62, ham: 0.55, egg: 0.7, tomato: 0.5, basil: 0.3,
-  lettuce: 0.72, jam: 0.38, butter: 0.36, 'cream-cheese': 0.55,
+  lettuce: 0.72, jam: 0.62, butter: 0.36, 'cream-cheese': 0.55,
 };
 
 // 몇 번째로 올렸는지에 따라 살짝씩 비켜 놓는다 (같은 순서면 늘 같은 자리 — 다시 그려도 흔들리지 않게)

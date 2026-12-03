@@ -51,3 +51,10 @@ test('샌드위치 윗빵은 아랫빵과 같은 크기로, 살짝 비켜 얹는
   assert.ok(Math.abs(TOP_BREAD.dx) + Math.abs(TOP_BREAD.dy) > 0);
   assert.ok(Math.abs(TOP_BREAD.dx) <= 25 && Math.abs(TOP_BREAD.dy) <= 25);
 });
+
+test('잼은 빵 위에 올릴 때 짜 올린 모양 그림을 쓰고, 다른 재료는 카드 그림 그대로', async () => {
+  const { layerSrc, INGREDIENT_BY_KIND } = await import('../js/ingredients.js');
+  assert.match(layerSrc('jam'), /jam-squeeze\.svg$/);
+  assert.notEqual(layerSrc('jam'), INGREDIENT_BY_KIND.jam.src);
+  assert.equal(layerSrc('egg'), INGREDIENT_BY_KIND.egg.src);
+});

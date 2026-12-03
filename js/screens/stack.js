@@ -1,7 +1,7 @@
 // 5. 쌓기 — 담아 온 재료를 눌러 구운 빵 위에 올린다. 완성하면 가끔 행운 토스트가 섞여 나온다.
 import { BRAND } from '../brand.js';
 import { ART } from '../art.js';
-import { INGREDIENT_BY_KIND } from '../ingredients.js';
+import { INGREDIENT_BY_KIND, layerSrc } from '../ingredients.js';
 import { breadFilter } from '../bake.js';
 import { TOP_BREAD, toggleLayer, moveLayer, cleanOrder, layerPlace, drawLucky } from '../stack.js';
 import { LUCKY_PHRASES } from '../lucky.js';
@@ -43,7 +43,7 @@ export function setupStack({ onNext, onBack }) {
       const p = layerPlace(position, r.kind);
       const img = document.createElement('img');
       img.className = 'layer';
-      img.src = INGREDIENT_BY_KIND[r.kind].src;
+      img.src = layerSrc(r.kind);
       img.alt = INGREDIENT_BY_KIND[r.kind].name;
       img.draggable = false;
       img.style.width = `${p.size * 100}%`;
