@@ -1,7 +1,7 @@
 // 3. 굽기 — 꾹 누르는 동안 구워지고, 뒤집개로 뒤집는다. 구움 정도 = 지금의 나의 지친 정도.
 import { BRAND } from '../brand.js';
 import { ART } from '../art.js';
-import { newBake, heat, flip, overall, levelOf, isBurnt, canFinish, breadFilter } from '../bake.js';
+import { newBake, heat, flip, overall, levelOf, isBurnt, canFinish, breadFilter, butterMelt } from '../bake.js';
 import { createSizzle, playFlip } from '../sound.js';
 
 export function setupBake({ onNext, onBack }) {
@@ -20,6 +20,7 @@ export function setupBake({ onNext, onBack }) {
   $('bake-pan-img').src = ART.pan;
   $('bake-spatula').src = ART.spatula;
   bread.src = ART.bread;
+  $('butter-pat').src = ART.butter;
   hold.textContent = T.hold;
   flipBtn.textContent = T.flip;
   done.textContent = T.done;
@@ -47,6 +48,8 @@ export function setupBake({ onNext, onBack }) {
     $('bake-note').textContent = canFinish(state) ? T.notes[level.key] : T.needFlip;
     done.disabled = !canFinish(state);
     pan.classList.toggle('is-hot', pressing);
+    // 버터: 녹을수록 덩어리는 작아지고, 웅덩이는 넓게 퍼진다 (CSS 가 이 값으로 크기를 정한다)
+    pan.style.setProperty('--melt', butterMelt(state).toFixed(2));
   }
 
   // 누르는 동안 50ms 마다 굽는다 (화면 그리기 주기에 묶지 않아야 창이 가려져도 똑같이 구워진다)

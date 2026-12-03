@@ -51,3 +51,14 @@ test('많이 구울수록 빵 색이 어두워진다', () => {
 test('구움 정도마다 건네는 한마디가 있다', () => {
   for (const l of LEVELS) assert.ok(BRAND.bake.notes[l.key], l.key);
 });
+
+test('버터는 굽기 시작하면 금방 녹고, 다 녹으면 그대로', async () => {
+  const { butterMelt, BUTTER_MELT_AT } = await import('../js/bake.js');
+  let s = newBake();
+  assert.equal(butterMelt(s), 0);
+  s = heat(s, 1);
+  const a = butterMelt(s);
+  assert.ok(a > 0 && a < 1);
+  s = heat(flip(s), BUTTER_MELT_AT); // 뒷면까지 오래 구워도
+  assert.equal(butterMelt(s), 1); // 1 을 넘지 않는다
+});

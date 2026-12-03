@@ -7,6 +7,7 @@
   --ink: #1d1a17;
   --ink-soft: #5b5148;
   --green: #3f8f3a;
+  --butter: #ffd95a; /* 녹은 버터 */
   --kraft: #d9b07a; /* 종이 봉투 */
   --kraft-dark: #b98d55;
   --radius: 22px;
@@ -667,7 +668,42 @@ body {
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-.bread { width: 100%; display: block; transition: filter 0.15s; }
+.bread { position: relative; width: 100%; display: block; transition: filter 0.15s; }
+
+/* 버터: --melt (0~1) 에 따라 녹는다 */
+.butter-pool {
+  position: absolute;
+  left: 46%;
+  top: 54%;
+  width: 185%;
+  aspect-ratio: 1.2;
+  border-radius: 46% 54% 50% 48% / 52% 46% 54% 48%; /* 동그랗지 않게 흘러 퍼진 모양 */
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.75) 0 4%, transparent 9%),
+    radial-gradient(circle at 70% 64%, rgba(255, 255, 255, 0.55) 0 3%, transparent 7%),
+    radial-gradient(ellipse at center, var(--butter) 0 55%, color-mix(in srgb, var(--butter) 40%, transparent) 70%, transparent 72%);
+  opacity: calc(var(--melt, 0) * 0.9);
+  transform: translate(-50%, -50%) scale(calc(0.35 + var(--melt, 0) * 0.65));
+  transition: transform 0.2s, opacity 0.2s;
+  pointer-events: none;
+}
+.butter-pat {
+  position: absolute;
+  width: 30%;
+  right: -2%;
+  bottom: 4%;
+  z-index: 1;
+  opacity: calc(1 - var(--melt, 0));
+  transform: scale(calc(1 - var(--melt, 0) * 0.7)) rotate(-8deg);
+  transform-origin: 50% 90%;
+  transition: transform 0.2s, opacity 0.2s;
+  pointer-events: none;
+}
+/* 녹는 동안 버터 웅덩이에서 보글보글 */
+.pan-wrap.is-hot .butter-pool { animation: butter-bubble 0.5s ease-in-out infinite alternate; }
+@keyframes butter-bubble {
+  to { filter: brightness(1.08); }
+}
 .pan-wrap.is-hot .bread { animation: sizzle 0.12s linear infinite; }
 @keyframes sizzle {
   0%, 100% { transform: translate(0, 0); }

@@ -36,6 +36,12 @@ export function overall(state) {
   return { doneness, level: levelOf(doneness) };
 }
 
+// 버터는 빵보다 먼저 녹는다: 두 면 합쳐 이만큼 구워지면(꾹 2초쯤) 다 녹아 팬에 퍼진다
+export const BUTTER_MELT_AT = 30;
+
+/** 버터가 녹은 정도 0~1 (0 = 네모난 버터 그대로, 1 = 다 녹아 노란 웅덩이) */
+export const butterMelt = (state) => Math.min(1, Math.max(0, (state.front + state.back) / BUTTER_MELT_AT));
+
 /** 한 번도 안 뒤집었으면 다 구웠다고 하기 전에 뒤집어 보라고 알려 준다 */
 export const canFinish = (state) => state.front > 0 && state.back > 0;
 
