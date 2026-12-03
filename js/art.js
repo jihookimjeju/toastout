@@ -8,6 +8,7 @@ export const ART = {
   pan: 'assets/pan-empty.webp', // 버터를 떼어 낸 팬 (tools/split_butter.py)
   panButter: 'assets/pan-butter.webp',
   spatula: 'assets/spatula.webp',
+  hand: 'assets/hand.svg', // 뿌수기에서 토스트를 잡는 손
   creamCheese: 'assets/cream-cheese.webp',
   dog: 'assets/dog.webp',
   greenSwirl: 'assets/green-swirl.webp',

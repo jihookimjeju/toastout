@@ -1,6 +1,7 @@
 // 짧은 효과음. 소리 파일 없이 브라우저에서 바로 만든다 (지글지글 = 걸러 낸 잡음).
 // 브라우저는 사람이 화면을 누른 뒤에만 소리를 낼 수 있어서, 처음 누를 때 소리 장치를 만든다.
 import { loadDraft, saveDraft } from './draft.js';
+import { crackleClicks } from './crackle.js';
 
 const KEY = 'toastout:sound';
 let muted = loadDraft(KEY, { muted: false }).muted;
@@ -74,24 +75,46 @@ export function playFlip() {
   osc.stop(ac.currentTime + 0.16);
 }
 
-/** 뿌술 때 '와작' — 낮게 걸러 낸 잡음을 짧게 여러 번 터뜨린다 (세기 0~1) */
+/**
+ * '바사삭' — 왁뿌볼 ASMR 처럼 아주 짧은 틱 수백 개를 촘촘히 터뜨린다 (crackle.js 가 설계도).
+ * intensity 0~1: 클수록 길고 촘촘하고 크다. 세게 부술 때는 낮은 '툭' 도 섞는다.
+ */
 export function playCrunch(intensity = 0.5) {
   const ac = muted ? null : audio();
   if (!ac) return;
-  const bursts = 2 + Math.round(intensity * 4);
-  for (let i = 0; i < bursts; i++) {
-    const t = ac.currentTime + i * (0.025 + Math.random() * 0.03);
-    const src = ac.createBufferSource();
-    src.buffer = noiseBuffer(ac, 0.12);
-    const low = ac.createBiquadFilter();
-    low.type = 'bandpass';
-    low.frequency.value = 900 + Math.random() * 1600;
-    low.Q.value = 0.8;
-    const gain = ac.createGain();
-    gain.gain.setValueAtTime(0.15 + intensity * 0.35, t);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08 + Math.random() * 0.05);
-    src.connect(low).connect(gain).connect(ac.destination);
-    src.start(t);
-    src.stop(t + 0.14);
+  const seconds = 0.12 + intensity * 0.55;
+  const rate = ac.sampleRate;
+  const buf = ac.createBuffer(1, Math.ceil(rate * (seconds + 0.02)), rate);
+  const data = buf.getChannelData(0);
+  for (const c of crackleClicks(Math.random, seconds, intensity)) {
+    const from = Math.floor(c.t * rate);
+    const len = Math.min(data.length - from, Math.ceil(c.decay * 5 * rate));
+    for (let i = 0; i < len; i++) data[from + i] += (Math.random() * 2 - 1) * c.amp * Math.exp(-i / (c.decay * rate));
+  }
+  const src = ac.createBufferSource();
+  src.buffer = buf;
+  // 낮은 웅웅거림은 빼고, 바삭한 높은 소리를 살린다
+  const high = ac.createBiquadFilter();
+  high.type = 'highpass';
+  high.frequency.value = 1200;
+  const crisp = ac.createBiquadFilter();
+  crisp.type = 'peaking';
+  crisp.frequency.value = 4200;
+  crisp.gain.value = 6;
+  const gain = ac.createGain();
+  gain.gain.value = 0.35 + intensity * 0.3;
+  src.connect(high).connect(crisp).connect(gain).connect(ac.destination);
+  src.start();
+  if (intensity > 0.7) {
+    // 두 쪽이 날 때 손에 전해지는 '툭'
+    const osc = ac.createOscillator();
+    const thud = ac.createGain();
+    osc.frequency.setValueAtTime(140, ac.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(50, ac.currentTime + 0.14);
+    thud.gain.setValueAtTime(0.3, ac.currentTime);
+    thud.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.18);
+    osc.connect(thud).connect(ac.destination);
+    osc.start();
+    osc.stop(ac.currentTime + 0.2);
   }
 }

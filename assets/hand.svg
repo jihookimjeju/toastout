@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 130" width="170" height="130">
+  <!-- 토스트 왼쪽 끝을 잡은 손 (오른쪽 손은 화면에서 좌우로 뒤집어 쓴다). 엄지는 빵 위, 나머지 손가락은 빵 아래로 감싼다 -->
+  <g stroke="#1d1a17" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 소매 -->
+    <path d="M-4 38 L40 34 Q48 64 40 96 L-4 94 Z" fill="#fde94a"/>
+    <path d="M14 38 Q20 66 14 94" fill="none" stroke-width="3"/>
+    <!-- 손바닥 -->
+    <path d="M40 40 Q70 28 96 44 Q112 64 98 88 Q78 106 46 96 Q36 68 40 40 Z" fill="#f6c9a0"/>
+    <!-- 빵 아래로 감싼 손가락 마디 -->
+    <path d="M96 62 q14 2 13 12 q-1 9 -14 8" fill="#f6c9a0"/>
+    <path d="M90 80 q13 3 11 13 q-2 8 -15 5" fill="#f6c9a0"/>
+    <!-- 빵 위를 꾹 누르는 엄지 -->
+    <path d="M78 44 Q112 30 146 40 Q160 46 150 58 Q120 60 90 64 Z" fill="#f6c9a0"/>
+    <path d="M136 42 q8 4 6 12" fill="none" stroke-width="3"/>
+  </g>
+  <!-- 볼터치 같은 그림자 -->
+  <path d="M52 84 Q70 92 88 84" fill="none" stroke="#e3a77c" stroke-width="5" stroke-linecap="round"/>
+</svg>

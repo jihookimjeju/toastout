@@ -210,8 +210,16 @@
       <h2 id="crush-heading" class="bake-heading"></h2>
       <p id="crush-guide" class="bake-guide"></p>
       <div id="crush-stage" class="crush-stage" tabindex="0" role="button">
+        <!-- 자리 잡기용 토스트 그림 (보이는 건 그 위의 왼쪽 · 오른쪽 반쪽) -->
         <img id="crush-toast" class="crush-toast" alt="" draggable="false" hidden>
-        <svg id="crush-cracks" class="crush-cracks" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="crush-side is-left" aria-hidden="true">
+          <div class="crush-half-box"><div id="crush-left" class="crush-half"></div></div>
+          <img class="crush-hand" alt="" draggable="false">
+        </div>
+        <div class="crush-side is-right" aria-hidden="true">
+          <div class="crush-half-box"><div id="crush-right" class="crush-half"></div></div>
+          <img class="crush-hand" alt="" draggable="false">
+        </div>
         <div id="crush-bits" class="crush-bits" aria-hidden="true"></div>
       </div>
       <div class="crush-meter" aria-hidden="true"><span id="crush-meter"></span></div>
