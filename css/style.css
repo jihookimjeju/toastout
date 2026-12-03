@@ -253,7 +253,52 @@ body {
 .btn-next { justify-self: center; font-size: 1.5rem; padding: 8px 32px; }
 .btn-start:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: 0 5px 0 var(--ink); transform: none; }
 
-.crush { text-align: center; padding-top: 120px; }
+/* 7. 뿌수기 */
+.crush { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.crush-stage {
+  position: relative;
+  width: 86%;
+  margin: 8px 0;
+  touch-action: none; /* 누르는 동안 화면이 밀리거나 확대되지 않게 */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.crush-stage:focus-visible { outline: 3px dashed var(--ink); outline-offset: 6px; }
+.crush-stage.is-broken { cursor: default; }
+.crush-toast { display: block; width: 100%; height: auto; pointer-events: none; transition: transform 0.1s; }
+.crush-toast[hidden] { display: none; }
+.crush-cracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+}
+.crush-cracks polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.crush-cracks .crack { stroke: var(--ink); stroke-width: 4; }
+.crush-cracks .crack-light { stroke: var(--toast-dark); stroke-width: 1.2; opacity: 0.7; }
+.crush-bits { position: absolute; inset: 0; pointer-events: none; }
+.crush-shard { position: absolute; inset: 0; background-size: 100% 100%; will-change: transform, opacity; }
+.crush-crumb { position: absolute; width: 10px; height: 8px; border-radius: 40%; background: var(--toast-dark); }
+.crush-stage.is-shaking { animation: crush-shake 0.18s; }
+@keyframes crush-shake {
+  25% { transform: translate(-4px, 2px) rotate(-1deg); }
+  50% { transform: translate(3px, -2px) rotate(1deg); }
+  75% { transform: translate(-2px, 1px); }
+}
+.crush-meter { width: 60%; height: 12px; border: 3px solid var(--ink); border-radius: var(--radius-pill); background: var(--cream); overflow: hidden; }
+.crush-meter span { display: block; height: 100%; width: 0; background: var(--toast-dark); }
+.crush-done { font-family: var(--font-hand); font-size: 1.5rem; font-weight: 700; white-space: pre-line; margin: 4px 0; animation: crush-pop 0.4s 0.5s both; }
+.crush-done[hidden], .crush .btn-next[hidden] { display: none; }
+@keyframes crush-pop { from { opacity: 0; transform: scale(0.8); } }
+@media (prefers-reduced-motion: reduce) {
+  .crush-stage.is-shaking, .crush-done { animation: none; }
+}
 
 /* 6. 완성 레시피 카드 */
 .card-screen { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
@@ -712,7 +757,6 @@ body {
 }
 .burnt-title { font-family: var(--font-hand); font-weight: 700; font-size: 2rem; margin: 0; }
 .burnt-text { white-space: pre-line; margin: 0 0 6px; line-height: 1.6; }
-.coming { font-family: var(--font-hand); font-size: 1.5rem; }
 .btn-sub {
   font: inherit;
   background: none;

@@ -73,3 +73,25 @@ export function playFlip() {
   osc.start();
   osc.stop(ac.currentTime + 0.16);
 }
+
+/** 뿌술 때 '와작' — 낮게 걸러 낸 잡음을 짧게 여러 번 터뜨린다 (세기 0~1) */
+export function playCrunch(intensity = 0.5) {
+  const ac = muted ? null : audio();
+  if (!ac) return;
+  const bursts = 2 + Math.round(intensity * 4);
+  for (let i = 0; i < bursts; i++) {
+    const t = ac.currentTime + i * (0.025 + Math.random() * 0.03);
+    const src = ac.createBufferSource();
+    src.buffer = noiseBuffer(ac, 0.12);
+    const low = ac.createBiquadFilter();
+    low.type = 'bandpass';
+    low.frequency.value = 900 + Math.random() * 1600;
+    low.Q.value = 0.8;
+    const gain = ac.createGain();
+    gain.gain.setValueAtTime(0.15 + intensity * 0.35, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08 + Math.random() * 0.05);
+    src.connect(low).connect(gain).connect(ac.destination);
+    src.start(t);
+    src.stop(t + 0.14);
+  }
+}

@@ -6,6 +6,7 @@ import { setupBake } from './screens/bake.js';
 import { setupGather } from './screens/gather.js';
 import { setupStack } from './screens/stack.js';
 import { setupCard } from './screens/card.js';
+import { setupCrush } from './screens/crush.js';
 import { isMuted, setMuted } from './sound.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -28,7 +29,6 @@ function fill() {
   $('#answer').textContent = BRAND.answer;
   $('#steps').replaceChildren(...BRAND.steps.map((s) => Object.assign(document.createElement('li'), { textContent: s })));
   $('#start').textContent = BRAND.start;
-  $('#coming').textContent = BRAND.comingSoon;
   $('#contact-text').textContent = BRAND.contactText;
   const link = $('#contact-link');
   link.textContent = BRAND.contactLink;
@@ -69,7 +69,10 @@ setupGather({
   },
 });
 const card = setupCard({
-  onCrush: () => go('crush'),
+  onCrush: () => {
+    crush.show(myToast);
+    go('crush');
+  },
   // 처음부터: 쓰던 내용은 남겨 두고(고쳐 쓰기 쉽게) 첫 화면으로
   onAgain: () => {
     bake.reset();
@@ -77,7 +80,13 @@ const card = setupCard({
   },
   onBack: () => go('stack'),
 });
-$('#crush-back').addEventListener('click', () => go('card'));
+const crush = setupCrush({
+  onBack: () => go('card'),
+  onAgain: () => {
+    bake.reset();
+    go('start');
+  },
+});
 
 // 소리 켜고 끄기 (기본은 켬, 고른 것은 이 브라우저에 기억)
 const soundBtn = $('#sound-toggle');

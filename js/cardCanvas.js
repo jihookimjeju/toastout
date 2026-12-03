@@ -52,6 +52,45 @@ async function loadFonts(content) {
   }
 }
 
+// 토핑이 빵 밖으로 살짝 삐져나와도 잘리지 않게 둘레에 남겨 두는 여백 (빵 너비 대비)
+const TOAST_MARGIN = 0.12;
+
+/** 구운 빵 + 쌓은 재료만 그린 캔버스 (카드의 접시 위 · 뿌수기 화면에 같이 쓴다) */
+function paintToast(bread, icons, layers, doneness, bw) {
+  if (!bread) return null;
+  const bh = (bw * bread.naturalHeight) / bread.naturalWidth;
+  const m = Math.round(bw * TOAST_MARGIN);
+  const c = document.createElement('canvas');
+  c.width = Math.round(bw + m * 2);
+  c.height = Math.round(bh + m * 2);
+  const g = c.getContext('2d');
+  const cx = c.width / 2;
+  const cy = c.height / 2;
+  g.drawImage(bakedBread(bread, doneness), cx - bw / 2, cy - bh / 2, bw, bh);
+  layers.forEach((r, i) => {
+    const img = icons[i];
+    if (!img) return;
+    const p = layerPlace(i, r.kind);
+    const w = bw * p.size;
+    const h = (w * img.naturalHeight) / img.naturalWidth;
+    g.save();
+    g.translate(cx + (bw * p.dx) / 100, cy + (bh * p.dy) / 100);
+    g.rotate((p.rot * Math.PI) / 180);
+    g.drawImage(img, -w / 2, -h / 2, w, h);
+    g.restore();
+  });
+  return c;
+}
+
+/** 완성 토스트 그림만 따로 (뿌수기 화면용). 빵 그림을 못 불러오면 null */
+export async function drawToast({ layers = [], doneness = 50 }, width = 600) {
+  const [bread, ...icons] = await Promise.all([
+    loadImage(ART.bread),
+    ...layers.map((r) => loadImage(INGREDIENT_BY_KIND[r.kind].src)),
+  ]);
+  return paintToast(bread, icons, layers, doneness, width);
+}
+
 export async function drawRecipeCard(content, { layers, doneness }) {
   await loadFonts(content);
   const [bread, ...icons] = await Promise.all([
@@ -89,23 +128,8 @@ export async function drawRecipeCard(content, { layers, doneness }) {
   g.lineWidth = 6;
   g.strokeStyle = COLOR.ink;
   g.stroke();
-  if (bread) {
-    const bw = plate * 0.66;
-    const bh = (bw * bread.naturalHeight) / bread.naturalWidth;
-    g.drawImage(bakedBread(bread, doneness), cx - bw / 2, cy - bh / 2, bw, bh);
-    layers.forEach((r, i) => {
-      const img = icons[i];
-      if (!img) return;
-      const p = layerPlace(i, r.kind);
-      const w = bw * p.size;
-      const h = (w * img.naturalHeight) / img.naturalWidth;
-      g.save();
-      g.translate(cx + (bw * p.dx) / 100, cy + (bh * p.dy) / 100);
-      g.rotate((p.rot * Math.PI) / 180);
-      g.drawImage(img, -w / 2, -h / 2, w, h);
-      g.restore();
-    });
-  }
+  const toast = paintToast(bread, icons, layers, doneness, plate * 0.66);
+  if (toast) g.drawImage(toast, cx - toast.width / 2, cy - toast.height / 2);
   y += plate + 40;
 
   // 종이 한 장 위에 나에 대한 글과 레시피
