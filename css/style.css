@@ -8,8 +8,9 @@
   --ink-soft: #5b5148;
   --green: #3f8f3a;
   --butter: #ffd95a; /* 녹은 버터 */
-  --kraft: #d9b07a; /* 종이 봉투 */
-  --kraft-dark: #b98d55;
+  --bag-film: rgba(235, 244, 255, 0.22); /* 투명 지퍼백 비닐 */
+  --bag-edge: rgba(29, 26, 23, 0.45);
+  --bag-zip: #e0473f; /* 지퍼 줄 */
   --radius: 22px;
   --radius-pill: 999px;
   --font-hand: 'Gaegu', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
@@ -194,44 +195,74 @@ body {
 .btn-next { justify-self: center; font-size: 1.5rem; padding: 8px 32px; }
 .btn-start:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: 0 5px 0 var(--ink); transform: none; }
 
-/* 봉투에 담고 먹기 */
+/* 지퍼백에 담고 먹기 — 워크숍처럼 투명 지퍼백에 토스트가 통째로 들어간다 */
 .eat { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
 .eat-stage { position: relative; width: 82%; aspect-ratio: 4 / 5; margin: 4px 0; overflow: hidden; }
 .eat-toast {
   position: absolute;
-  left: 7%;
+  left: 12%;
   top: 2%;
-  width: 86%;
+  width: 76%;
   height: auto;
   z-index: 1;
   touch-action: none;
   -webkit-touch-callout: none;
   user-select: none;
-  transform: translateY(-60%); /* 처음엔 봉투 위 높이 */
+  transform: translateY(-70%); /* 처음엔 지퍼백 위 높이 */
   transition: transform 0.9s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.6s;
 }
 .eat-toast:focus-visible { outline: 3px dashed var(--ink); outline-offset: 4px; }
-.is-packed .eat-toast { transform: translateY(24%); }
-.is-eating .eat-toast { transform: translateY(8%); cursor: pointer; }
+.is-packed .eat-toast { transform: translateY(22%); }
+.is-eating .eat-toast { transform: translateY(10%); cursor: pointer; }
 .is-finished .eat-toast { opacity: 0; }
+/* 지퍼백: 뒷장(토스트 뒤) + 앞장(토스트 위, 비쳐 보이는 비닐) */
 .bag-back,
-.bag-front { position: absolute; left: 0; right: 0; bottom: 0; transition: transform 0.7s ease-in, opacity 0.7s; }
-.bag-back { left: 5%; right: 5%; height: 60%; background: var(--kraft-dark); border: 3px solid var(--ink); border-radius: 10px 10px 0 0; }
 .bag-front {
-  height: 52%;
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 11%;
+  bottom: 2%;
+  border: 2px solid var(--bag-edge);
+  border-radius: 10px;
+  transition: transform 0.7s ease-in, opacity 0.7s;
+}
+.bag-back { background: var(--bag-film); }
+.bag-front {
   z-index: 2;
-  background: var(--kraft);
-  border: 3px solid var(--ink);
-  border-radius: 6px 6px 18px 18px;
+  /* 비닐에 비친 빛 두 줄 */
+  background:
+    linear-gradient(115deg, transparent 0 10%, rgba(255, 255, 255, 0.55) 12% 16%, transparent 20% 62%, rgba(255, 255, 255, 0.35) 64% 66%, transparent 69%),
+    var(--bag-film);
+}
+/* 지퍼: 맨 위에 두 줄 + 빨간 줄 */
+.bag-front::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5%;
+  height: 9px;
+  border-top: 2px solid var(--bag-edge);
+  border-bottom: 2px solid var(--bag-edge);
+  background: linear-gradient(var(--bag-zip), var(--bag-zip)) center / 100% 2px no-repeat;
+}
+/* 이름표 스티커 */
+.bag-tag {
+  position: absolute;
+  right: 6%;
+  bottom: 5%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 2px;
-  box-shadow: inset 0 10px 0 rgba(0, 0, 0, 0.08); /* 접힌 윗단 */
+  padding: 4px 12px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  transform: rotate(-4deg);
 }
-.bag-label { font-family: var(--font-hand); font-weight: 700; font-size: 1.6rem; letter-spacing: 0.08em; color: var(--ink); }
-.bag-name { font-family: var(--font-hand); font-size: 1.15rem; color: var(--ink-soft); }
+.bag-label { font-family: var(--font-hand); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.06em; color: var(--ink); }
+.bag-name { font-family: var(--font-hand); font-size: 0.95rem; color: var(--ink-soft); }
 .is-eating .bag-back,
 .is-eating .bag-front,
 .is-finished .bag-back,

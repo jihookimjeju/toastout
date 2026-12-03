@@ -184,7 +184,7 @@
       <button id="card-back-btn" class="btn-sub" type="button"></button>
     </section>
 
-    <!-- 봉투에 담고 먹기: 토스트가 봉투에 쏙 들어갔다가, 꺼내면 한 입씩 베어 먹는다 -->
+    <!-- 지퍼백에 담고 먹기: 토스트가 투명 지퍼백에 쏙 들어갔다가, 꺼내면 한 입씩 베어 먹는다 -->
     <section data-screen="eat" class="screen eat" hidden>
       <h2 id="eat-heading" class="bake-heading"></h2>
       <p id="eat-guide" class="bake-guide" aria-live="polite"></p>
@@ -192,8 +192,10 @@
         <div class="bag-back" aria-hidden="true"></div>
         <canvas id="eat-toast" class="eat-toast" role="img"></canvas>
         <div class="bag-front" aria-hidden="true">
-          <span id="bag-label" class="bag-label"></span>
-          <span id="bag-name" class="bag-name"></span>
+          <span class="bag-tag">
+            <span id="bag-label" class="bag-label"></span>
+            <span id="bag-name" class="bag-name"></span>
+          </span>
         </div>
       </div>
       <div class="crush-meter" aria-hidden="true"><span id="eat-meter"></span></div>

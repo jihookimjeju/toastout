@@ -1,4 +1,4 @@
-// 8. 봉투에 담고 먹기 — 완성 토스트를 종이 봉투에 쏙 넣었다가, 꺼내서 한 입씩 베어 먹는다.
+// 8. 지퍼백에 담고 먹기 — 완성 토스트를 투명 지퍼백에 쏙 넣었다가, 꺼내서 한 입씩 베어 먹는다.
 // 한 입 모양 · 먹은 비율은 eat.js(순수 함수)가 정하고, 여기서는 캔버스에서 지우고 소리만 낸다.
 import { BRAND } from '../brand.js';
 import { drawToast } from '../cardCanvas.js';
@@ -73,7 +73,7 @@ export function setupEat({ onBack, onAgain }) {
   });
 
   take.addEventListener('click', () => {
-    // 봉투에서 꺼내기: 봉투는 아래로 내려가고 토스트만 남는다
+    // 지퍼백에서 꺼내기: 지퍼백은 아래로 내려가고 토스트만 남는다
     playFlip();
     stage.classList.remove('is-packed');
     stage.classList.add('is-eating');
@@ -107,13 +107,14 @@ export function setupEat({ onBack, onAgain }) {
         g = canvas.getContext('2d', { willReadFrequently: true });
         g.drawImage(toast, 0, 0);
         start = opaqueCount(pixels());
-        // 한 박자 뒤에 봉투 안으로 내려가게 (처음 자리가 먼저 그려져야 움직임이 보인다)
-        requestAnimationFrame(() => setTimeout(() => {
+        // 한 박자 뒤에 지퍼백 안으로 내려가게 (처음 자리가 먼저 그려져야 움직임이 보인다)
+        // (requestAnimationFrame 은 화면이 가려지면 멈춰서 setTimeout 만 쓴다)
+        setTimeout(() => {
           if (id !== drawId) return;
           stage.classList.add('is-packed');
           guide.textContent = T.packed;
           take.hidden = false;
-        }, 60));
+        }, 80);
       } catch {
         if (id === drawId) guide.textContent = T.failed;
       }
