@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>토스트아웃</title>
+  <meta name="description" content="번아웃까진 아닌데 조금 지친 날을 위한 나만의 회복 토스트 레시피 만들기">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="stage">
+    <!-- 1. 시작 -->
+    <section data-screen="start" class="screen start">
+      <h1 id="title" class="title"></h1>
+      <p id="tagline" class="tagline"></p>
+      <div class="hero-wrap">
+        <span class="steam steam-a" aria-hidden="true"></span>
+        <span class="steam steam-b" aria-hidden="true"></span>
+        <img id="hero" class="hero" alt="두 팔을 든 노릇노릇한 토스트">
+      </div>
+      <button id="start" class="btn-start" type="button"></button>
+      <div class="qna">
+        <p id="question" class="qna-q"></p>
+        <p id="answer" class="qna-a"></p>
+      </div>
+      <ol id="steps" class="steps"></ol>
+    </section>
+
+    <!-- 2. 나는 어떤 토스트? (2단계에서 만든다) -->
+    <section data-screen="me" class="screen me" hidden>
+      <p id="coming" class="coming"></p>
+      <button id="back" class="btn-sub" type="button">← 처음으로</button>
+    </section>
+  </main>
+
+  <footer class="contact">
+    <span id="contact-text"></span>
+    <a id="contact-link" target="_blank" rel="noopener"></a>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

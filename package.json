@@ -1,0 +1,10 @@
+{
+  "name": "toastout",
+  "private": true,
+  "type": "module",
+  "description": "토스트아웃 — 나만의 회복 토스트 레시피",
+  "scripts": {
+    "test": "node --test tests/",
+    "cut": "python tools/cut.py"
+  }
+}

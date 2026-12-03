@@ -1,0 +1,5 @@
+# 원본 손그림 시트는 무거워서 올리지 않는다 (잘린 그림은 assets/ 에 있음)
+/*.png
+/*.jpg
+node_modules/
+.env
