@@ -84,6 +84,16 @@ export const BRAND = {
     sharedOnlyMine: '담았어요. 지금은 서버에 올리지 못해 나만 담았어요.',
     keepPrivate: '나만 담으려면 "나누기" 체크를 풀어 주세요.',
   },
+  stack: {
+    heading: '나만의 토스트 쌓기',
+    guide: '담아 온 재료를 눌러\n구운 빵 위에 올려 보세요.',
+    picked: (n, total) => `${n} / ${total} 올렸어요`,
+    done: '완성! →',
+    back: '← 재료 더 모으기',
+    luckyTitle: '행운 토스트가 섞여 나왔어요!',
+    luckyHint: '토스트를 눌러 뒤집어 보세요',
+    luckyNext: '내 레시피 보러 가기 →',
+  },
   sound: { on: '🔊 소리 켬', off: '🔇 소리 끔' },
   comingSoon:'다음 화면은 지금 굽는 중이에요… 🍞',
 };

@@ -1,0 +1,38 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { toggleLayer, cleanOrder, layerPlace, drawLucky, LUCKY_CHANCE, LAYER_SIZE } from '../js/stack.js';
+import { LUCKY_PHRASES } from '../js/lucky.js';
+import { INGREDIENTS } from '../js/ingredients.js';
+
+test('누르면 올리고, 다시 누르면 내린다 (올린 순서 유지)', () => {
+  let order = toggleLayer([], 2);
+  order = toggleLayer(order, 0);
+  assert.deepEqual(order, [2, 0]);
+  assert.deepEqual(toggleLayer(order, 2), [0]);
+});
+
+test('바구니가 줄면 없는 번호와 겹친 번호는 지운다', () => {
+  assert.deepEqual(cleanOrder([3, 0, 0, 5, -1, 1.5], 4), [3, 0]);
+});
+
+test('같은 순서면 늘 같은 자리에 놓이고, 재료마다 크기가 있다', () => {
+  assert.deepEqual(layerPlace(1, 'egg'), layerPlace(1, 'egg'));
+  assert.notDeepEqual(layerPlace(0, 'egg'), layerPlace(1, 'egg'));
+  for (const ing of INGREDIENTS) assert.ok(LAYER_SIZE[ing.kind], ing.kind);
+  assert.equal(layerPlace(30, 'unknown').size, 0.5);
+});
+
+test('행운 토스트는 확률보다 낮게 뽑히면 나오고, 문구가 함께 온다', () => {
+  const seq = (...xs) => () => xs.shift();
+  assert.deepEqual(drawLucky(LUCKY_PHRASES, seq(LUCKY_CHANCE)), { lucky: false, phrase: '' });
+  const hit = drawLucky(LUCKY_PHRASES, seq(0.01, 0.999));
+  assert.equal(hit.lucky, true);
+  assert.equal(hit.phrase, LUCKY_PHRASES.at(-1));
+  assert.equal(drawLucky([], () => 0).lucky, false);
+});
+
+test('럭키 문구는 넉넉하고, 비어 있거나 겹치지 않는다', () => {
+  assert.ok(LUCKY_PHRASES.length >= 15);
+  assert.equal(new Set(LUCKY_PHRASES).size, LUCKY_PHRASES.length);
+  for (const p of LUCKY_PHRASES) assert.ok(p.trim().length > 0 && p.length <= 40, p);
+});

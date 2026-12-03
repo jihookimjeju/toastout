@@ -253,7 +253,113 @@ body {
 .btn-next { justify-self: center; font-size: 1.5rem; padding: 8px 32px; }
 .btn-start:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: 0 5px 0 var(--ink); transform: none; }
 
-.stack { text-align: center; padding-top: 120px; }
+.card-screen { text-align: center; padding-top: 120px; }
+
+/* 5. 쌓기 — 접시 위 오픈 토스트 */
+.stack { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; position: relative; }
+.plate {
+  width: 84%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: inset 0 0 0 12px #f4efe6, 0 6px 0 rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0;
+}
+.stack-board { position: relative; width: 66%; }
+.stack-bread { width: 100%; display: block; pointer-events: none; }
+.layer {
+  position: absolute;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.18));
+  animation: drop-in 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes drop-in {
+  0% { opacity: 0; margin-top: -40px; }
+  100% { opacity: 1; margin-top: 0; }
+}
+.stack-tray {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stack-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  padding: 6px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--cream);
+  cursor: pointer;
+}
+.stack-item img { grid-row: 1 / 3; width: 44px; height: 40px; object-fit: contain; }
+.stack-item .cb-how { font-size: 0.95rem; }
+.stack-item.is-on { background: var(--toast); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* 행운 토스트 — 누르면 카드처럼 뒤집힌다 */
+.lucky-card {
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 20px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.lucky-flip {
+  position: relative;
+  width: 70%;
+  aspect-ratio: 1;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  perspective: 800px;
+}
+.lucky-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  transition: transform 0.6s ease;
+}
+.lucky-front img { width: 100%; animation: bob 2.4s ease-in-out infinite; }
+.lucky-back {
+  transform: rotateY(180deg);
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 28px 28px 22px 22px;
+  padding: 18px;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.lucky-flip.is-flipped .lucky-front { transform: rotateY(180deg); }
+.lucky-flip.is-flipped .lucky-back { transform: rotateY(360deg); }
+.lucky-hint { font-family: var(--font-hand); font-size: 1.1rem; margin: 0; }
+.lucky-hint[hidden], .lucky-card .btn-next[hidden] { display: none; }
+.lucky-card .btn-next { font-size: 1.25rem; padding: 8px 22px; white-space: nowrap; }
+.lucky-card .burnt-title { font-size: 1.6rem; text-align: center; }
 
 /* 4. 재료 모으기 */
 .gather { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
