@@ -487,6 +487,8 @@ body {
   line-height: 1.35;
   color: var(--ink);
 }
+.lucky-back[data-size='mid'] { font-size: 1.15rem; padding: 14px; }
+.lucky-back[data-size='long'] { font-size: 0.98rem; line-height: 1.3; padding: 12px; }
 .lucky-flip.is-flipped .lucky-front { transform: rotateY(180deg); }
 .lucky-flip.is-flipped .lucky-back { transform: rotateY(360deg); }
 .lucky-hint { font-family: var(--font-hand); font-size: 1.1rem; margin: 0; }

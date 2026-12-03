@@ -22,9 +22,9 @@ test('같은 순서면 늘 같은 자리에 놓이고, 재료마다 크기가 �
   assert.equal(layerPlace(30, 'unknown').size, 0.5);
 });
 
-test('행운 토스트는 확률보다 낮게 뽑히면 나오고, 문구가 함께 온다', () => {
+test('행운 토스트는 완성할 때마다 늘 나오고, 문구가 함께 온다', () => {
   const seq = (...xs) => () => xs.shift();
-  assert.deepEqual(drawLucky(LUCKY_PHRASES, seq(LUCKY_CHANCE)), { lucky: false, phrase: '' });
+  assert.equal(drawLucky(LUCKY_PHRASES, seq(0.999, 0)).lucky, true); // 뽑기 수가 아무리 커도
   const hit = drawLucky(LUCKY_PHRASES, seq(0.01, 0.999));
   assert.equal(hit.lucky, true);
   assert.equal(hit.phrase, LUCKY_PHRASES.at(-1));
@@ -34,7 +34,7 @@ test('행운 토스트는 확률보다 낮게 뽑히면 나오고, 문구가 함
 test('럭키 문구는 넉넉하고, 비어 있거나 겹치지 않는다', () => {
   assert.ok(LUCKY_PHRASES.length >= 15);
   assert.equal(new Set(LUCKY_PHRASES).size, LUCKY_PHRASES.length);
-  for (const p of LUCKY_PHRASES) assert.ok(p.trim().length > 0 && p.length <= 40, p);
+  for (const p of LUCKY_PHRASES) assert.ok(p.trim().length > 0 && p.length <= 90, p);
 });
 
 test('쌓은 순서를 한 칸씩 위아래로 바꾼다 (끝에서는 그대로)', () => {

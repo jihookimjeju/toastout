@@ -1,4 +1,4 @@
-// 5. 쌓기 — 담아 온 재료를 눌러 구운 빵 위에 올린다. 완성하면 가끔 행운 토스트가 섞여 나온다.
+// 5. 쌓기 — 담아 온 재료를 눌러 구운 빵 위에 올린다. 완성하면 행운 토스트가 나와 럭키 문구를 보여 준다.
 import { BRAND } from '../brand.js';
 import { ART } from '../art.js';
 import { INGREDIENT_BY_KIND, layerSrc } from '../ingredients.js';
@@ -149,6 +149,8 @@ export function setupStack({ onNext, onBack }) {
     if (!result.lucky) return finish();
     // 행운 토스트: 앞면부터 보여 주고, 눌러야 뒤집힌다
     $('lucky-phrase').textContent = result.phrase;
+    // 손글씨 문구는 길이가 제각각이라, 긴 문구는 글씨를 줄여 카드 안에 다 들어가게
+    flipCard.querySelector('.lucky-back').dataset.size = result.phrase.length > 60 ? 'long' : result.phrase.length > 32 ? 'mid' : '';
     flipCard.classList.remove('is-flipped');
     $('lucky-next').hidden = true;
     $('lucky-hint').hidden = false;

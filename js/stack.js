@@ -40,7 +40,7 @@ export function layerPlace(position, kind) {
 // 살짝 비켜 돌려 얹어서 속 재료가 삐져나와 보이게 한다.
 export const TOP_BREAD = { dx: 17, dy: -15, rot: 13, size: 1 };
 
-export const LUCKY_CHANCE = 0.25; // 네 번에 한 번쯤 행운 토스트가 섞여 나온다
+export const LUCKY_CHANCE = 1; // 완성하면 늘 행운 토스트 (1 보다 작게 하면 그 확률로만 나온다)
 
 /** 행운 토스트가 나왔는지와 문구. rand 를 넣을 수 있어 테스트에서 결과를 정할 수 있다. */
 export function drawLucky(phrases, rand = Math.random) {

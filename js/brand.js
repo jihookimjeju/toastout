@@ -103,7 +103,7 @@ export const BRAND = {
     downLabel: (name) => `${name} 한 칸 아래로`,
     done: '완성! →',
     back: '← 재료 더 모으기',
-    luckyTitle: '행운 토스트가 섞여 나왔어요!',
+    luckyTitle: '행운 토스트가 나왔어요!',
     luckyHint: '토스트를 눌러 뒤집어 보세요',
     luckyNext: '내 레시피 보러 가기 →',
   },
