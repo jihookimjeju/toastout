@@ -5,7 +5,8 @@ export const ART = {
   luckyToast: 'assets/lucky-toast.webp',
   toastFriend: 'assets/toast-friend.webp',
   bread: 'assets/bread.webp',
-  pan: 'assets/pan.webp',
+  pan: 'assets/pan-empty.webp', // 버터를 떼어 낸 팬 (tools/split_butter.py)
+  panButter: 'assets/pan-butter.webp',
   spatula: 'assets/spatula.webp',
   creamCheese: 'assets/cream-cheese.webp',
   dog: 'assets/dog.webp',

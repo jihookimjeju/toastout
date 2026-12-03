@@ -20,7 +20,7 @@ export function setupBake({ onNext, onBack }) {
   $('bake-pan-img').src = ART.pan;
   $('bake-spatula').src = ART.spatula;
   bread.src = ART.bread;
-  $('butter-pat').src = ART.butter;
+  $('pan-butter').src = ART.panButter;
   hold.textContent = T.hold;
   flipBtn.textContent = T.flip;
   done.textContent = T.done;

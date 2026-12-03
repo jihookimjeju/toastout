@@ -695,40 +695,41 @@ body {
 .bread-spot {
   position: absolute;
   left: 50%;
-  top: 33%;
-  width: 46%;
+  top: 50%; /* 버터(위쪽)를 덮지 않게 팬 아래쪽에 놓는다 */
+  width: 38%;
+  z-index: 2;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
 .bread { position: relative; width: 100%; display: block; transition: filter 0.15s; }
 
-/* 버터: --melt (0~1) 에 따라 녹는다 */
+/* 버터: 팬 그림 속 자리(tools/split_butter.py 가 알려 준 값)에서 --melt (0~1) 만큼 녹는다 */
+.pan-butter {
+  position: absolute;
+  left: 46%;
+  top: 29.8%;
+  width: 12.4%;
+  z-index: 1;
+  transform: translate(-50%, -50%) scale(calc(1 + var(--melt, 0) * 0.35), calc(1 - var(--melt, 0) * 0.7));
+  transform-origin: 50% 80%;
+  opacity: calc(1.6 - var(--melt, 0) * 1.6); /* 거의 다 녹을 때 사라진다 */
+  transition: transform 0.4s, opacity 0.4s;
+  pointer-events: none;
+}
 .butter-pool {
   position: absolute;
   left: 46%;
-  top: 54%;
-  width: 185%;
-  aspect-ratio: 1.2;
+  top: 31%;
+  width: 34%;
+  aspect-ratio: 1.25;
   border-radius: 46% 54% 50% 48% / 52% 46% 54% 48%; /* 동그랗지 않게 흘러 퍼진 모양 */
   background:
-    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.75) 0 4%, transparent 9%),
-    radial-gradient(circle at 70% 64%, rgba(255, 255, 255, 0.55) 0 3%, transparent 7%),
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.7) 0 4%, transparent 9%),
+    radial-gradient(circle at 68% 62%, rgba(255, 255, 255, 0.5) 0 3%, transparent 7%),
     radial-gradient(ellipse at center, var(--butter) 0 55%, color-mix(in srgb, var(--butter) 40%, transparent) 70%, transparent 72%);
-  opacity: calc(var(--melt, 0) * 0.9);
-  transform: translate(-50%, -50%) scale(calc(0.35 + var(--melt, 0) * 0.65));
-  transition: transform 0.2s, opacity 0.2s;
-  pointer-events: none;
-}
-.butter-pat {
-  position: absolute;
-  width: 30%;
-  right: -2%;
-  bottom: 4%;
-  z-index: 1;
-  opacity: calc(1 - var(--melt, 0));
-  transform: scale(calc(1 - var(--melt, 0) * 0.7)) rotate(-8deg);
-  transform-origin: 50% 90%;
-  transition: transform 0.2s, opacity 0.2s;
+  opacity: calc(var(--melt, 0) * 1.5);
+  transform: translate(-50%, -50%) scale(calc(0.25 + var(--melt, 0) * 0.75));
+  transition: transform 0.4s, opacity 0.4s;
   pointer-events: none;
 }
 /* 녹는 동안 버터 웅덩이에서 보글보글 */
