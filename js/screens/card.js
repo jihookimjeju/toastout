@@ -3,7 +3,7 @@ import { BRAND } from '../brand.js';
 import { cardContent, cardAltText } from '../recipeCard.js';
 import { drawRecipeCard } from '../cardCanvas.js';
 
-export function setupCard({ onCrush, onAgain, onBack }) {
+export function setupCard({ onBag, onCrush, onAgain, onBack }) {
   const $ = (id) => document.getElementById(id);
   const T = BRAND.card;
   const img = $('card-img');
@@ -14,6 +14,7 @@ export function setupCard({ onCrush, onAgain, onBack }) {
 
   $('card-heading').textContent = T.heading;
   save.textContent = T.save;
+  $('card-bag').textContent = T.bag;
   $('card-crush').textContent = T.crush;
   $('card-again').textContent = T.again;
   $('card-back-btn').textContent = T.back;
@@ -41,6 +42,7 @@ export function setupCard({ onCrush, onAgain, onBack }) {
     $('card-saved').textContent = T.saved;
   });
 
+  $('card-bag').addEventListener('click', onBag);
   $('card-crush').addEventListener('click', onCrush);
   $('card-again').addEventListener('click', onAgain);
   $('card-back-btn').addEventListener('click', onBack);

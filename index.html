@@ -175,9 +175,29 @@
       <img id="card-img" class="card-img" alt="" hidden>
       <button id="card-save" class="btn-start btn-next" type="button" disabled></button>
       <p id="card-saved" class="bake-note" aria-live="polite"></p>
+      <button id="card-bag" class="btn-flip" type="button"></button>
       <button id="card-crush" class="btn-flip" type="button"></button>
       <button id="card-again" class="btn-sub" type="button"></button>
       <button id="card-back-btn" class="btn-sub" type="button"></button>
+    </section>
+
+    <!-- 봉투에 담고 먹기: 토스트가 봉투에 쏙 들어갔다가, 꺼내면 한 입씩 베어 먹는다 -->
+    <section data-screen="eat" class="screen eat" hidden>
+      <h2 id="eat-heading" class="bake-heading"></h2>
+      <p id="eat-guide" class="bake-guide" aria-live="polite"></p>
+      <div id="eat-stage" class="eat-stage">
+        <div class="bag-back" aria-hidden="true"></div>
+        <canvas id="eat-toast" class="eat-toast" role="img"></canvas>
+        <div class="bag-front" aria-hidden="true">
+          <span id="bag-label" class="bag-label"></span>
+          <span id="bag-name" class="bag-name"></span>
+        </div>
+      </div>
+      <div class="crush-meter" aria-hidden="true"><span id="eat-meter"></span></div>
+      <p id="eat-done" class="crush-done" aria-live="polite" hidden></p>
+      <button id="eat-take" class="btn-start btn-next" type="button" hidden></button>
+      <button id="eat-again" class="btn-sub" type="button"></button>
+      <button id="eat-back" class="btn-sub" type="button"></button>
     </section>
 
     <!-- 7. 뿌수기: 완성 토스트를 지긋이 누르면 금이 가다가 와작 부서진다 -->

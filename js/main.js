@@ -7,6 +7,7 @@ import { setupGather } from './screens/gather.js';
 import { setupStack } from './screens/stack.js';
 import { setupCard } from './screens/card.js';
 import { setupCrush } from './screens/crush.js';
+import { setupEat } from './screens/eat.js';
 import { isMuted, setMuted } from './sound.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -69,6 +70,10 @@ setupGather({
   },
 });
 const card = setupCard({
+  onBag: () => {
+    eat.show(myToast);
+    go('eat');
+  },
   onCrush: () => {
     crush.show(myToast);
     go('crush');
@@ -79,6 +84,13 @@ const card = setupCard({
     go('start');
   },
   onBack: () => go('stack'),
+});
+const eat = setupEat({
+  onBack: () => go('card'),
+  onAgain: () => {
+    bake.reset();
+    go('start');
+  },
 });
 const crush = setupCrush({
   onBack: () => go('card'),
