@@ -3,7 +3,6 @@ import { BRAND } from '../brand.js';
 import { ART } from '../art.js';
 import { cleanProfile, isReady, toastTitle, LIMITS, EMPTY_PROFILE } from '../profile.js';
 import { loadDraft, saveDraft } from '../draft.js';
-import { setupDecorate } from './decorate.js';
 
 const DRAFT_KEY = 'toastout:me';
 
@@ -24,10 +23,11 @@ export function setupMe({ onNext, onBack }) {
     field.maxLength = LIMITS[key];
     field.placeholder = T.placeholders[key];
     const label = form.querySelector(`label[for="me-${key}"]`);
-    if (label) label.textContent = T.labels[key];
+    if (!label) continue;
+    label.textContent = T.labels[key];
+    // 특징 · 맛 칸에 무엇을 적는지 짧은 물음을 붙인다
+    if (T.guides[key]) label.append(Object.assign(document.createElement('span'), { className: 'label-guide', textContent: T.guides[key] }));
   }
-
-  const decor = setupDecorate();
 
   const draft = loadDraft(DRAFT_KEY, EMPTY_PROFILE);
   for (const key of Object.keys(LIMITS)) form.elements[key].value = draft[key];
@@ -43,7 +43,7 @@ export function setupMe({ onNext, onBack }) {
   form.addEventListener('input', refresh);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (isReady(read())) onNext({ profile: read(), decor: decor.get() });
+    if (isReady(read())) onNext({ profile: read() });
   });
   document.querySelector('#me-back').addEventListener('click', onBack);
   refresh();

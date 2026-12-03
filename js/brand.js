@@ -16,19 +16,24 @@ export const BRAND = {
   me: {
     heading: '나는 어떤 토스트?',
     hint: '이름만 적어도 괜찮아요. 나머지는 쓰고 싶은 만큼만.',
-    labels: { name: '이름', feature: '특징', taste: '맛', why: '왜 토스트가 됐나요?' },
+    labels: {
+      name: '이름',
+      feature: '특징',
+      taste: '맛',
+      why: '왜 토스트처럼 번아웃이 왔나요?',
+    },
+    // 특징 · 맛 = 얼마나 지쳤는지, 어떤 성향인지 (워크숍 워크시트와 같은 뜻)
+    guides: {
+      feature: '얼마나 지쳤나요?',
+      taste: '나는 어떤 성향?',
+    },
     placeholders: {
       name: '예: 바삭',
-      feature: '예: 겉은 바삭한데 속은 아직 말랑해요',
-      taste: '예: 달콤한데 끝맛이 살짝 짭짤',
-      why: '예: 요즘 일이 몰려서 바짝 구워지는 중이에요',
+      feature: '예: 겉은 까맣게 탔는데 속은 아직 조금 말랑해요',
+      taste: '예: 겉은 쌉싸름, 속은 달달. 남 챙기다 나를 놓치는 편',
+      why: '예: 쉬지 않고 불 위에 계속 올라가 있었어요. 일이 한꺼번에 몰려서',
     },
     next: '프라이팬으로 →',
-  },
-  decor: {
-    label: '토핑을 눌러 토스트를 꾸며 주세요',
-    tools: { smaller: '작게', bigger: '크게', rotate: '돌리기', remove: '빼기' },
-    clear: '다 떼기',
   },
   bake: {
     heading: '얼마나 구워졌나요?',
