@@ -94,6 +94,17 @@ export const BRAND = {
     luckyHint: '토스트를 눌러 뒤집어 보세요',
     luckyNext: '내 레시피 보러 가기 →',
   },
+  card: {
+    heading: '나만의 회복 토스트 완성!',
+    drawing: '레시피 카드를 굽는 중…',
+    failed: '카드를 그리지 못했어요. 새로고침해서 다시 해 보세요.',
+    save: '레시피 카드 저장하기',
+    saved: '저장했어요. 지칠 때 꺼내 보세요 🍞',
+    fileName: 'toastout-recipe.png',
+    crush: '와작! 토스트 뿌수러 가기 →',
+    again: '처음부터 다시 만들기',
+    back: '← 다시 쌓기',
+  },
   sound: { on: '🔊 소리 켬', off: '🔇 소리 끔' },
   comingSoon:'다음 화면은 지금 굽는 중이에요… 🍞',
 };

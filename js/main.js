@@ -5,6 +5,7 @@ import { setupMe } from './screens/me.js';
 import { setupBake } from './screens/bake.js';
 import { setupGather } from './screens/gather.js';
 import { setupStack } from './screens/stack.js';
+import { setupCard } from './screens/card.js';
 import { isMuted, setMuted } from './sound.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -55,6 +56,7 @@ const stack = setupStack({
   onNext: ({ layers, lucky }) => {
     myToast.layers = layers;
     myToast.lucky = lucky;
+    card.show(myToast);
     go('card');
   },
   onBack: () => go('gather'),
@@ -66,7 +68,16 @@ setupGather({
     go('stack');
   },
 });
-$('#card-back-btn').addEventListener('click', () => go('stack'));
+const card = setupCard({
+  onCrush: () => go('crush'),
+  // 처음부터: 쓰던 내용은 남겨 두고(고쳐 쓰기 쉽게) 첫 화면으로
+  onAgain: () => {
+    bake.reset();
+    go('start');
+  },
+  onBack: () => go('stack'),
+});
+$('#crush-back').addEventListener('click', () => go('card'));
 
 // 소리 켜고 끄기 (기본은 켬, 고른 것은 이 브라우저에 기억)
 const soundBtn = $('#sound-toggle');

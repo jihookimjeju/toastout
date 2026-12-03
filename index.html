@@ -175,10 +175,22 @@
       </div>
     </section>
 
-    <!-- 6. 완성 레시피 카드 (다음에 만든다) -->
+    <!-- 6. 완성 레시피 카드: 캔버스로 그린 카드를 보여 주고, 그대로 이미지로 저장한다 -->
     <section data-screen="card" class="screen card-screen" hidden>
+      <h2 id="card-heading" class="bake-heading"></h2>
+      <p id="card-state" class="bake-guide"></p>
+      <img id="card-img" class="card-img" alt="" hidden>
+      <button id="card-save" class="btn-start btn-next" type="button" disabled></button>
+      <p id="card-saved" class="bake-note" aria-live="polite"></p>
+      <button id="card-crush" class="btn-flip" type="button"></button>
+      <button id="card-again" class="btn-sub" type="button"></button>
+      <button id="card-back-btn" class="btn-sub" type="button"></button>
+    </section>
+
+    <!-- 7. 뿌수기 (다음 단계에서 만든다) -->
+    <section data-screen="crush" class="screen crush" hidden>
       <p id="coming" class="coming"></p>
-      <button id="card-back-btn" class="btn-sub" type="button">← 다시 쌓기</button>
+      <button id="crush-back" class="btn-sub" type="button">← 레시피 카드로</button>
     </section>
   </main>
 
