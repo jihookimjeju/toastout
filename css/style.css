@@ -407,6 +407,35 @@ body {
   padding: 8px 10px;
   background: #fff;
 }
+/* 모두의 레시피 */
+.gather-count {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.15rem;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 2px 14px;
+}
+.gather-count[hidden], .cb-state[hidden] { display: none; }
+.cb-state { margin: 0 0 4px; font-size: 0.9rem; color: var(--ink-soft); }
+.cb-btns { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: none; }
+.cb-item .cb-report {
+  font: inherit;
+  box-shadow: none;
+  font-size: 0.75rem;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 0;
+}
+.cb-share { flex-direction: row !important; align-items: center; gap: 6px; font-size: 0.85rem; }
+.cb-share input { width: 18px; height: 18px; accent-color: var(--toast-dark); }
+.cb-msg { margin: 0; font-size: 0.85rem; color: var(--toast-dark); min-height: 1em; }
+.cb-msg:empty { display: none; }
 .btn-small { align-self: center; margin-top: 4px; padding: 6px 20px; }
 .btn-small:disabled { opacity: 0.5; }
 

@@ -112,6 +112,7 @@
     <section data-screen="gather" class="screen gather" hidden>
       <h2 id="gather-heading" class="bake-heading"></h2>
       <p id="gather-guide" class="bake-guide"></p>
+      <p id="gather-count" class="gather-count" hidden></p>
       <div id="gather-grid" class="ing-grid"></div>
 
       <div class="basket">
@@ -131,10 +132,15 @@
           <p id="cb-theme" class="cb-theme"></p>
           <p id="cb-examples-title" class="cb-sub"></p>
           <ul id="cb-examples" class="cb-list"></ul>
+          <p id="cb-others-title" class="cb-sub"></p>
+          <p id="cb-others-state" class="cb-state"></p>
+          <ul id="cb-others" class="cb-list"></ul>
           <form id="cb-form" class="cb-form" autocomplete="off">
             <p id="cb-mine-title" class="cb-sub"></p>
             <label><span id="cb-when-label"></span><input name="when" type="text"></label>
             <label><span id="cb-how-label"></span><input name="how" type="text" required></label>
+            <label class="cb-share"><input name="share" type="checkbox" checked><span id="cb-share-label"></span></label>
+            <p id="cb-msg" class="cb-msg" aria-live="polite"></p>
             <button id="cb-add" class="btn-start btn-small" type="submit"></button>
           </form>
         </div>
