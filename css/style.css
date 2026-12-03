@@ -24,6 +24,7 @@ body {
   background: #f3e6c8; /* 무대 밖 여백 — 식탁 같은 색 */
   color: var(--ink);
   font-family: var(--font-body);
+  word-break: keep-all; /* 한국어 낱말이 중간에서 끊기지 않게 */
 }
 
 /* 휴대폰 세로 무대 하나 (PC 에서는 가운데에 놓인다) */
@@ -135,7 +136,61 @@ body {
 }
 .steps li { margin: 2px 0; }
 
-.me { text-align: center; padding-top: 120px; }
+/* 2. 나는 어떤 토스트? — 손으로 그린 워크시트처럼 굵은 선 카드 */
+.me { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.me-heading { font-family: var(--font-hand); font-size: 1.3rem; margin: 0; color: var(--ink-soft); }
+.me-title {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 2.4rem;
+  margin: 2px 0 0;
+  border-bottom: 3px solid var(--ink);
+  padding: 0 10px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.me-toast { width: 46%; margin: 10px 0 4px; animation: bob 2.4s ease-in-out infinite; }
+
+.sheet {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  text-align: left;
+}
+.card {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 8px 12px 10px;
+  display: flex;
+  flex-direction: column;
+}
+.card-name, .card-wide, .me-hint, .btn-next { grid-column: 1 / -1; }
+.card label { font-family: var(--font-hand); font-weight: 700; font-size: 1.2rem; }
+.card input,
+.card textarea {
+  font: inherit;
+  font-size: 1rem; /* 16px 이상이어야 아이폰에서 입력할 때 화면이 확대되지 않는다 */
+  border: 0;
+  background: transparent;
+  resize: none;
+  color: var(--ink);
+  padding: 2px 0;
+  width: 100%;
+}
+.card input:focus,
+.card textarea:focus { outline: none; }
+.card:focus-within { box-shadow: 0 4px 0 var(--toast-dark); }
+.card input::placeholder,
+.card textarea::placeholder { color: #b3a89a; }
+
+.me-hint { margin: 0; font-size: 0.9rem; color: var(--ink-soft); text-align: center; text-wrap: balance; }
+.me .btn-sub { margin-top: 18px; }
+.btn-next { justify-self: center; font-size: 1.5rem; padding: 8px 32px; }
+.btn-start:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: 0 5px 0 var(--ink); transform: none; }
+
+.bake { text-align: center; padding-top: 120px; }
 .coming { font-family: var(--font-hand); font-size: 1.5rem; }
 .btn-sub {
   font: inherit;

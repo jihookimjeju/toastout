@@ -29,10 +29,38 @@
       <ol id="steps" class="steps"></ol>
     </section>
 
-    <!-- 2. 나는 어떤 토스트? (2단계에서 만든다) -->
+    <!-- 2. 나는 어떤 토스트? (종이 워크시트를 화면으로) -->
     <section data-screen="me" class="screen me" hidden>
+      <p id="me-heading" class="me-heading"></p>
+      <h2 id="me-title" class="me-title"></h2>
+      <img id="me-toast" class="me-toast" alt="두 팔을 든 토스트 친구">
+      <form id="me-form" class="sheet" autocomplete="off">
+        <div class="card card-name">
+          <label for="me-name"></label>
+          <input id="me-name" name="name" type="text" required>
+        </div>
+        <div class="card">
+          <label for="me-feature"></label>
+          <textarea id="me-feature" name="feature" rows="3"></textarea>
+        </div>
+        <div class="card">
+          <label for="me-taste"></label>
+          <textarea id="me-taste" name="taste" rows="3"></textarea>
+        </div>
+        <div class="card card-wide">
+          <label for="me-why"></label>
+          <textarea id="me-why" name="why" rows="3"></textarea>
+        </div>
+        <p id="me-hint" class="me-hint"></p>
+        <button id="me-next" class="btn-start btn-next" type="submit"></button>
+      </form>
+      <button id="me-back" class="btn-sub" type="button">← 처음으로</button>
+    </section>
+
+    <!-- 3. 굽기 (3단계에서 만든다) -->
+    <section data-screen="bake" class="screen bake" hidden>
       <p id="coming" class="coming"></p>
-      <button id="back" class="btn-sub" type="button">← 처음으로</button>
+      <button id="back" class="btn-sub" type="button">← 다시 쓰기</button>
     </section>
   </main>
 

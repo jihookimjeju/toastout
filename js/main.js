@@ -1,9 +1,17 @@
 import { BRAND } from './brand.js';
 import { ART } from './art.js';
 import { showScreen } from './router.js';
+import { setupMe } from './screens/me.js';
 
 const $ = (sel) => document.querySelector(sel);
 const screens = () => document.querySelectorAll('[data-screen]');
+const go = (id) => {
+  showScreen(screens(), id);
+  window.scrollTo(0, 0);
+};
+
+// 지금 만들고 있는 나의 토스트. 화면을 지날 때마다 채워진다.
+const myToast = { profile: null };
 
 // 문구·그림을 brand.js / art.js 에서 채운다 (HTML 에 같은 글을 두 번 적지 않도록)
 function fill() {
@@ -23,6 +31,13 @@ function fill() {
 }
 
 fill();
+setupMe({
+  onNext: (profile) => {
+    myToast.profile = profile;
+    go('bake');
+  },
+  onBack: () => go('start'),
+});
 showScreen(screens(), 'start');
-$('#start').addEventListener('click', () => showScreen(screens(), 'me'));
-$('#back').addEventListener('click', () => showScreen(screens(), 'start'));
+$('#start').addEventListener('click', () => go('me'));
+$('#back').addEventListener('click', () => go('me'));

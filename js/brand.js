@@ -13,5 +13,17 @@ export const BRAND = {
   contactText: '사람들과 모여서 이야기 나누며 직접 해 보고 싶다면',
   contactLink: '듀더지에게 문의하기',
   contactUrl: 'https://serendipityalways.notion.site/41d3ffbbd252801ba5d2d63063f7af74',
-  comingSoon: '다음 화면은 지금 굽는 중이에요… 🍞',
+  me: {
+    heading: '나는 어떤 토스트?',
+    hint: '이름만 적어도 괜찮아요. 나머지는 쓰고 싶은 만큼만.',
+    labels: { name: '이름', feature: '특징', taste: '맛', why: '왜 토스트가 됐나요?' },
+    placeholders: {
+      name: '예: 바삭',
+      feature: '예: 겉은 바삭한데 속은 아직 말랑해요',
+      taste: '예: 달콤한데 끝맛이 살짝 짭짤',
+      why: '예: 요즘 일이 몰려서 바짝 구워지는 중이에요',
+    },
+    next: '프라이팬으로 →',
+  },
+  comingSoon:'다음 화면은 지금 굽는 중이에요… 🍞',
 };
