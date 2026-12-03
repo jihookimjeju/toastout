@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { toggleLayer, cleanOrder, layerPlace, drawLucky, LUCKY_CHANCE, LAYER_SIZE } from '../js/stack.js';
+import { toggleLayer, moveLayer, cleanOrder, layerPlace, drawLucky, LUCKY_CHANCE, LAYER_SIZE } from '../js/stack.js';
 import { LUCKY_PHRASES } from '../js/lucky.js';
 import { INGREDIENTS } from '../js/ingredients.js';
 
@@ -35,4 +35,13 @@ test('럭키 문구는 넉넉하고, 비어 있거나 겹치지 않는다', () =
   assert.ok(LUCKY_PHRASES.length >= 15);
   assert.equal(new Set(LUCKY_PHRASES).size, LUCKY_PHRASES.length);
   for (const p of LUCKY_PHRASES) assert.ok(p.trim().length > 0 && p.length <= 40, p);
+});
+
+test('쌓은 순서를 한 칸씩 위아래로 바꾼다 (끝에서는 그대로)', () => {
+  const order = [4, 1, 2]; // 맨 아래 4, 맨 위 2
+  assert.deepEqual(moveLayer(order, 0, 1), [1, 4, 2]);
+  assert.deepEqual(moveLayer(order, 2, -1), [4, 2, 1]);
+  assert.equal(moveLayer(order, 2, 1), order);
+  assert.equal(moveLayer(order, 0, -1), order);
+  assert.deepEqual(order, [4, 1, 2]); // 원래 배열은 건드리지 않는다
 });

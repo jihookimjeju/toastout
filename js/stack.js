@@ -17,6 +17,15 @@ export function toggleLayer(order, index) {
   return order.includes(index) ? order.filter((i) => i !== index) : [...order, index];
 }
 
+/** 쌓은 순서 바꾸기: at 번째 재료를 delta 만큼 위(+1) · 아래(-1)로. 끝을 넘으면 그대로 */
+export function moveLayer(order, at, delta) {
+  const to = at + delta;
+  if (at < 0 || at >= order.length || to < 0 || to >= order.length) return order;
+  const next = [...order];
+  [next[at], next[to]] = [next[to], next[at]];
+  return next;
+}
+
 /** 바구니가 바뀌어 없어진 번호는 지운다 */
 export const cleanOrder = (order, basketLength) =>
   order.filter((i, at) => Number.isInteger(i) && i >= 0 && i < basketLength && order.indexOf(i) === at);

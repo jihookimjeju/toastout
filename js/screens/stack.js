@@ -3,7 +3,7 @@ import { BRAND } from '../brand.js';
 import { ART } from '../art.js';
 import { INGREDIENT_BY_KIND } from '../ingredients.js';
 import { breadFilter } from '../bake.js';
-import { toggleLayer, cleanOrder, layerPlace, drawLucky } from '../stack.js';
+import { toggleLayer, moveLayer, cleanOrder, layerPlace, drawLucky } from '../stack.js';
 import { LUCKY_PHRASES } from '../lucky.js';
 import { playFlip } from '../sound.js';
 
@@ -21,6 +21,7 @@ export function setupStack({ onNext, onBack }) {
   $('stack-guide').textContent = T.guide;
   done.textContent = T.done;
   $('stack-back').textContent = T.back;
+  $('stack-order-title').textContent = T.orderTitle;
   $('lucky-title').textContent = T.luckyTitle;
   $('lucky-hint').textContent = T.luckyHint;
   $('lucky-img').src = ART.luckyToast;
@@ -67,8 +68,42 @@ export function setupStack({ onNext, onBack }) {
         return li;
       }),
     );
+    renderOrder();
     $('stack-picked').textContent = T.picked(order.length, recipes.length);
     done.disabled = order.length === 0;
+  }
+
+  // 쌓은 순서 목록: 사람 눈에는 맨 위층이 위에 오도록 거꾸로 보여 준다
+  function renderOrder() {
+    $('stack-order-box').hidden = order.length < 2;
+    const rows = order.map((index, at) => {
+      const ing = INGREDIENT_BY_KIND[recipes[index].kind];
+      const li = document.createElement('li');
+      li.className = 'stack-order-row';
+      li.innerHTML = '<img alt=""><span class="so-name"></span><button type="button" class="so-up"></button><button type="button" class="so-down"></button>';
+      li.querySelector('img').src = ing.src;
+      li.querySelector('.so-name').textContent = ing.name;
+      const up = li.querySelector('.so-up');
+      const down = li.querySelector('.so-down');
+      up.textContent = `▲ ${T.up}`;
+      down.textContent = `▼ ${T.down}`;
+      up.setAttribute('aria-label', T.upLabel(ing.name));
+      down.setAttribute('aria-label', T.downLabel(ing.name));
+      up.disabled = at === order.length - 1;
+      down.disabled = at === 0;
+      up.addEventListener('click', () => move(at, 1));
+      down.addEventListener('click', () => move(at, -1));
+      return li;
+    });
+    $('stack-order').replaceChildren(...rows.reverse());
+  }
+
+  function move(at, delta) {
+    order = moveLayer(order, at, delta);
+    render();
+    // 다시 그려도 같은 재료의 같은 버튼에 초점을 남겨 키보드로 이어서 옮길 수 있게
+    const row = $('stack-order').children[order.length - 1 - (at + delta)];
+    row?.querySelector(delta > 0 ? '.so-up' : '.so-down')?.focus();
   }
 
   function toggle(index) {
