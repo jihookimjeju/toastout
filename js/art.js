@@ -14,7 +14,7 @@ export const ART = {
   greenSwirl: 'assets/green-swirl.webp',
   lettuce: 'assets/lettuce.webp',
   jam: 'assets/jam.webp',
-  jamSqueeze: 'assets/jam-squeeze.svg', // 빵 위에 짜 올린 잼
+  jamSpread: 'assets/jam-spread.svg', // 빵 위에 펴 바른 잼
   butterCan: 'assets/butter-can.webp',
   butter: 'assets/butter.webp',
   cheese: 'assets/cheese.webp',

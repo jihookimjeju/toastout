@@ -47,8 +47,8 @@ export const INGREDIENTS = [
     ],
   },
   {
-    // 재료 카드에는 잼 병, 빵 위에 올릴 때는 짜 올린 잼 (layerSrc)
-    kind: 'jam', name: '잼', src: ART.jam, layerSrc: ART.jamSqueeze, theme: '달콤한 보상',
+    // 재료 카드에는 잼 병, 빵 위에 올릴 때는 펴 바른 잼 (layerSrc)
+    kind: 'jam', name: '잼', src: ART.jam, layerSrc: ART.jamSpread, theme: '달콤한 보상',
     examples: [
       { when: '큰일을 하나 끝냈을 때', how: '먹고 싶던 디저트 사 먹기' },
       { when: '애쓴 나를 알아주고 싶을 때', how: '나에게 작은 선물 하나' },
