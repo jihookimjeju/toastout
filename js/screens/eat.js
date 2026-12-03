@@ -3,7 +3,7 @@
 import { BRAND } from '../brand.js';
 import { drawToast } from '../cardCanvas.js';
 import { toastTitle } from '../profile.js';
-import { BITE_RADIUS, biteShape, opaqueCount, opaquePoints, eatenRatio, isEaten } from '../eat.js';
+import { BITE_RADIUS, biteShape, opaqueCount, opaquePoints, planBite, eatenRatio, isEaten } from '../eat.js';
 import { playCrunch, playFlip } from '../sound.js';
 
 export function setupEat({ onBack, onAgain }) {
@@ -33,9 +33,12 @@ export function setupEat({ onBack, onAgain }) {
 
   function bite(x, y) {
     if (!eating || finished) return;
+    // 누른 곳에서 가장 가까운 가장자리(빵 테두리 · 먹은 자리)부터 누른 쪽으로 베어 문다
+    const empty = opaquePoints(pixels(), canvas.width, 7, 24, false);
+    const { edge, dir } = planBite([x, y], empty, [canvas.width / 2, canvas.height / 2]);
     g.save();
     g.globalCompositeOperation = 'destination-out'; // 그린 것을 지우는 방식
-    for (const c of biteShape(x, y, canvas.width * BITE_RADIUS)) {
+    for (const c of biteShape(edge, dir, canvas.width * BITE_RADIUS)) {
       g.beginPath();
       g.arc(c.x, c.y, c.r, 0, Math.PI * 2);
       g.fill();
