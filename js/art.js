@@ -10,7 +10,6 @@ export const ART = {
   creamCheese: 'assets/cream-cheese.webp',
   dog: 'assets/dog.webp',
   greenSwirl: 'assets/green-swirl.webp',
-  crabStick: 'assets/crab-stick.webp',
   lettuce: 'assets/lettuce.webp',
   jam: 'assets/jam.webp',
   butterCan: 'assets/butter-can.webp',

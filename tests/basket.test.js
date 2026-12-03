@@ -53,3 +53,7 @@ test('재료마다 그림 · 뜻 · 예시 레시피가 있고, 예시는 그대
     for (const ex of ing.examples) assert.ok(cleanRecipe({ kind: ing.kind, ...ex, source: 'example' }), ex.how);
   }
 });
+
+test('뺀 재료(사과 슬라이스, 예전 이름 crab-stick)가 바구니에 남아 있으면 버린다', () => {
+  assert.equal(cleanRecipe({ kind: 'crab-stick', when: '', how: '웃긴 영상 보기' }), null);
+});

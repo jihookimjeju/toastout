@@ -19,7 +19,7 @@ MAGENTA = (255, 0, 255)
 # grow: 덩어리를 얼마나 부풀려 이을지(가까운 그림끼리 붙으면 줄인다)
 # thresh: 흰 바탕으로 볼 범위(연한 색을 칠한 그림은 줄인다)
 SHEETS = {
-    "IMG_2125.png": {"grow": 9, "thresh": 14, "names": {0: "bread", 1: "cream-cheese", 2: "dog", 3: "green-swirl", 4: "crab-stick"}},
+    "IMG_2125.png": {"grow": 9, "thresh": 14, "names": {0: "bread", 1: "cream-cheese", 2: "dog", 3: "green-swirl"}  # 4번(사과 슬라이스)은 재료에서 뺌},
     "IMG_2126.png": {"grow": 5, "thresh": 40, "names": {2: "lettuce", 3: "jam", 4: "butter-can", 5: "butter"}},
     "KakaoTalk_20261203_101731732_03.jpg": {"grow": 5, "thresh": 40, "names": {0: "cheese", 1: "ham", 2: "egg", 3: "tomato", 4: "basil"}},
     "토스트아웃 (1).png": {"grow": 5, "thresh": 40, "names": {0: "pan"}},

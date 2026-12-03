@@ -67,13 +67,6 @@ export const INGREDIENTS = [
       { when: '말할 데가 없을 때', how: '믿는 사람에게 "나 요즘 좀 지쳐" 말해 보기' },
     ],
   },
-  {
-    kind: 'crab-stick', name: '게맛살', src: ART.crabStick, theme: '가볍게 웃기',
-    examples: [
-      { when: '모든 게 심각하게 느껴질 때', how: '웃긴 영상 하나 보고 크게 웃기' },
-      { when: '사는 게 재미없을 때', how: '어릴 때 하던 놀이 하나 해 보기' },
-    ],
-  },
 ];
 
 export const INGREDIENT_BY_KIND = Object.fromEntries(INGREDIENTS.map((i) => [i.kind, i]));
