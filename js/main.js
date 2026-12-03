@@ -3,6 +3,7 @@ import { ART } from './art.js';
 import { showScreen } from './router.js';
 import { setupMe } from './screens/me.js';
 import { setupBake } from './screens/bake.js';
+import { setupGather } from './screens/gather.js';
 import { isMuted, setMuted } from './sound.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -13,7 +14,7 @@ const go = (id) => {
 };
 
 // 지금 만들고 있는 나의 토스트. 화면을 지날 때마다 채워진다.
-const myToast = { profile: null, decor: [], bake: null };
+const myToast = { profile: null, decor: [], bake: null, recipes: [] };
 
 // 문구·그림을 brand.js / art.js 에서 채운다 (HTML 에 같은 글을 두 번 적지 않도록)
 function fill() {
@@ -48,6 +49,14 @@ const bake = setupBake({
   },
   onBack: () => go('me'),
 });
+
+setupGather({
+  onNext: (recipes) => {
+    myToast.recipes = recipes;
+    go('stack');
+  },
+});
+$('#stack-back').addEventListener('click', () => go('gather'));
 
 // 소리 켜고 끄기 (기본은 켬, 고른 것은 이 브라우저에 기억)
 const soundBtn = $('#sound-toggle');

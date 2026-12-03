@@ -108,10 +108,43 @@
       </div>
     </section>
 
-    <!-- 4. 재료 모으기 (4단계에서 만든다) -->
+    <!-- 4. 재료 모으기: 카드를 뒤집어 '이럴 때 → 이렇게' 레시피를 담거나 직접 쓴다 -->
     <section data-screen="gather" class="screen gather" hidden>
+      <h2 id="gather-heading" class="bake-heading"></h2>
+      <p id="gather-guide" class="bake-guide"></p>
+      <div id="gather-grid" class="ing-grid"></div>
+
+      <div class="basket">
+        <p id="basket-title" class="basket-title"></p>
+        <ul id="basket-list" class="basket-list"></ul>
+        <p id="basket-empty" class="basket-empty"></p>
+      </div>
+      <button id="gather-next" class="btn-start btn-next" type="button" disabled></button>
+      <button id="back" class="btn-sub" type="button"></button>
+
+      <!-- 카드 뒷면: 고른 재료의 레시피 -->
+      <div id="card-back" class="card-back-wrap" hidden>
+        <div class="card-back" role="dialog" aria-modal="true" aria-labelledby="cb-name">
+          <button id="cb-close" class="cb-close" type="button" aria-label="닫기">×</button>
+          <img id="cb-img" class="cb-img" alt="">
+          <h3 id="cb-name" class="cb-name"></h3>
+          <p id="cb-theme" class="cb-theme"></p>
+          <p id="cb-examples-title" class="cb-sub"></p>
+          <ul id="cb-examples" class="cb-list"></ul>
+          <form id="cb-form" class="cb-form" autocomplete="off">
+            <p id="cb-mine-title" class="cb-sub"></p>
+            <label><span id="cb-when-label"></span><input name="when" type="text"></label>
+            <label><span id="cb-how-label"></span><input name="how" type="text" required></label>
+            <button id="cb-add" class="btn-start btn-small" type="submit"></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 쌓기 (다음 단계에서 만든다) -->
+    <section data-screen="stack" class="screen stack" hidden>
       <p id="coming" class="coming"></p>
-      <button id="back" class="btn-sub" type="button">← 다시 굽기</button>
+      <button id="stack-back" class="btn-sub" type="button">← 재료 더 모으기</button>
     </section>
   </main>
 

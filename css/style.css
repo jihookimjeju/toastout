@@ -253,7 +253,162 @@ body {
 .btn-next { justify-self: center; font-size: 1.5rem; padding: 8px 32px; }
 .btn-start:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: 0 5px 0 var(--ink); transform: none; }
 
-.gather { text-align: center; padding-top: 120px; }
+.stack { text-align: center; padding-top: 120px; }
+
+/* 4. 재료 모으기 */
+.gather { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.ing-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 6px;
+}
+.ing-card {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.1s;
+}
+.ing-card:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.ing-card img { width: 78%; height: 58%; object-fit: contain; pointer-events: none; }
+.ing-name { font-family: var(--font-hand); font-weight: 700; font-size: 1.15rem; }
+.ing-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--toast);
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 22px;
+}
+.ing-count:empty { display: none; }
+.ing-card.has-some { background: #fff3cf; }
+
+.basket {
+  width: 100%;
+  margin-top: 10px;
+  background: var(--cream);
+  border: 3px dashed var(--ink);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  text-align: left;
+}
+.basket-title { font-family: var(--font-hand); font-weight: 700; font-size: 1.2rem; margin: 0 0 4px; }
+.basket-empty { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+.basket-empty[hidden] { display: none; }
+.basket-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.basket-item { display: flex; align-items: center; gap: 8px; }
+.basket-item img { width: 36px; height: 36px; object-fit: contain; flex: none; }
+.basket-item p { flex: 1; margin: 0; font-size: 0.9rem; line-height: 1.35; }
+.basket-item button { flex: none; font: inherit; font-size: 0.8rem; background: none; border: 0; text-decoration: underline; color: var(--ink-soft); cursor: pointer; }
+
+/* 레시피 한 줄: "이럴 때" 는 작게, "이렇게" 는 크게 */
+.cb-when { display: block; font-size: 0.8rem; color: var(--ink-soft); }
+.cb-when:empty { display: none; }
+.cb-when::after { content: ' →'; }
+.cb-how { display: block; font-weight: 700; }
+
+/* 카드 뒷면 — 재료 카드가 뒤집히며 커진다 */
+.card-back-wrap {
+  position: fixed;
+  inset: 0;
+  max-width: 430px;
+  margin: 0 auto;
+  background: rgba(29, 26, 23, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  z-index: 6;
+  perspective: 900px;
+}
+.card-back-wrap[hidden] { display: none; }
+.card-back {
+  position: relative;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 18px 16px 16px;
+  text-align: left;
+}
+.card-back.is-flipped { animation: card-flip 0.45s ease-out; }
+@keyframes card-flip {
+  0% { transform: rotateY(90deg) scale(0.6); }
+  100% { transform: rotateY(0) scale(1); }
+}
+.cb-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-size: 1.8rem;
+  line-height: 1;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink);
+}
+.cb-img { display: block; width: 90px; height: 76px; object-fit: contain; margin: 0 auto; }
+.cb-name { font-family: var(--font-hand); font-size: 1.8rem; text-align: center; margin: 2px 0 0; }
+.cb-theme { text-align: center; margin: 0 0 8px; color: var(--ink-soft); font-family: var(--font-hand); font-size: 1.15rem; }
+.cb-sub { font-family: var(--font-hand); font-weight: 700; font-size: 1.15rem; margin: 10px 0 4px; }
+.cb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cb-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 8px 10px;
+  background: #fff;
+}
+.cb-item p { flex: 1; margin: 0; font-size: 0.95rem; line-height: 1.4; }
+.cb-item button,
+.btn-small {
+  flex: none;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 4px 12px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--toast);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: none;
+}
+.cb-item button:disabled { background: #eee3cf; cursor: default; }
+.cb-form { display: flex; flex-direction: column; gap: 6px; }
+.cb-form label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--ink-soft); }
+.cb-form input {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: #fff;
+}
+.btn-small { align-self: center; margin-top: 4px; padding: 6px 20px; }
+.btn-small:disabled { opacity: 0.5; }
 
 /* 소리 켜고 끄기 — 무대 오른쪽 위 */
 .sound-toggle {
