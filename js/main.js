@@ -2,6 +2,8 @@ import { BRAND } from './brand.js';
 import { ART } from './art.js';
 import { showScreen } from './router.js';
 import { setupMe } from './screens/me.js';
+import { setupBake } from './screens/bake.js';
+import { isMuted, setMuted } from './sound.js';
 
 const $ = (sel) => document.querySelector(sel);
 const screens = () => document.querySelectorAll('[data-screen]');
@@ -11,7 +13,7 @@ const go = (id) => {
 };
 
 // 지금 만들고 있는 나의 토스트. 화면을 지날 때마다 채워진다.
-const myToast = { profile: null, decor: [] };
+const myToast = { profile: null, decor: [], bake: null };
 
 // 문구·그림을 brand.js / art.js 에서 채운다 (HTML 에 같은 글을 두 번 적지 않도록)
 function fill() {
@@ -39,6 +41,28 @@ setupMe({
   },
   onBack: () => go('start'),
 });
+const bake = setupBake({
+  onNext: (bake) => {
+    myToast.bake = bake;
+    go('gather');
+  },
+  onBack: () => go('me'),
+});
+
+// 소리 켜고 끄기 (기본은 켬, 고른 것은 이 브라우저에 기억)
+const soundBtn = $('#sound-toggle');
+const paintSound = () => {
+  soundBtn.textContent = isMuted() ? BRAND.sound.off : BRAND.sound.on;
+  soundBtn.setAttribute('aria-pressed', String(!isMuted()));
+};
+soundBtn.addEventListener('click', () => {
+  setMuted(!isMuted());
+  paintSound();
+});
+paintSound();
 showScreen(screens(), 'start');
 $('#start').addEventListener('click', () => go('me'));
-$('#back').addEventListener('click', () => go('me'));
+$('#back').addEventListener('click', () => {
+  bake.reset();
+  go('bake');
+});

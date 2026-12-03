@@ -12,6 +12,7 @@
 </head>
 <body>
   <main class="stage">
+    <button id="sound-toggle" class="sound-toggle" type="button"></button>
     <!-- 1. 시작 -->
     <section data-screen="start" class="screen start">
       <h1 id="title" class="title"></h1>
@@ -70,10 +71,47 @@
       <button id="me-back" class="btn-sub" type="button">← 처음으로</button>
     </section>
 
-    <!-- 3. 굽기 (3단계에서 만든다) -->
+    <!-- 3. 굽기: 꾹 누르는 동안 구워지고, 뒤집개로 뒤집는다 -->
     <section data-screen="bake" class="screen bake" hidden>
+      <h2 id="bake-heading" class="bake-heading"></h2>
+      <p id="bake-guide" class="bake-guide"></p>
+      <div id="bake-pan" class="pan-wrap">
+        <img id="bake-pan-img" class="pan-img" alt="까만 프라이팬" draggable="false">
+        <div class="bread-spot">
+          <img id="bake-bread" class="bread" alt="프라이팬 위의 식빵" draggable="false">
+          <span class="puff puff-a" aria-hidden="true"></span>
+          <span class="puff puff-b" aria-hidden="true"></span>
+          <span class="puff puff-c" aria-hidden="true"></span>
+        </div>
+        <img id="bake-spatula" class="spatula" alt="" aria-hidden="true" draggable="false">
+      </div>
+      <div class="sides" aria-live="polite">
+        <span id="bake-front" class="side-pill"></span>
+        <span id="bake-back" class="side-pill"></span>
+      </div>
+      <div class="bake-actions">
+        <button id="bake-hold" class="btn-start btn-hold" type="button"></button>
+        <button id="bake-flip" class="btn-flip" type="button"></button>
+      </div>
+      <p id="bake-note" class="bake-note"></p>
+      <button id="bake-done" class="btn-start btn-next" type="button" disabled></button>
+      <button id="bake-back-btn" class="btn-sub" type="button"></button>
+
+      <!-- 탔을 때: 혼내지 않고 고르게 한다 -->
+      <div id="burnt" class="burnt" hidden>
+        <div class="burnt-card">
+          <p id="burnt-title" class="burnt-title"></p>
+          <p id="burnt-text" class="burnt-text"></p>
+          <button id="burnt-retry" class="btn-start btn-next" type="button"></button>
+          <button id="burnt-keep" class="btn-sub" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 재료 모으기 (4단계에서 만든다) -->
+    <section data-screen="gather" class="screen gather" hidden>
       <p id="coming" class="coming"></p>
-      <button id="back" class="btn-sub" type="button">← 다시 쓰기</button>
+      <button id="back" class="btn-sub" type="button">← 다시 굽기</button>
     </section>
   </main>
 
