@@ -20,7 +20,6 @@ export function setupBake({ onNext, onBack }) {
   $('bake-pan-img').src = ART.pan;
   $('bake-spatula').src = ART.spatula;
   bread.src = ART.bread;
-  $('pan-butter').src = ART.panButter;
   hold.textContent = T.hold;
   flipBtn.textContent = T.flip;
   done.textContent = T.done;
@@ -48,7 +47,7 @@ export function setupBake({ onNext, onBack }) {
     $('bake-note').textContent = canFinish(state) ? T.notes[level.key] : T.needFlip;
     done.disabled = !canFinish(state);
     pan.classList.toggle('is-hot', pressing);
-    // 버터: 녹을수록 덩어리는 작아지고, 웅덩이는 넓게 퍼진다 (CSS 가 이 값으로 크기를 정한다)
+    // 버터: 구울수록 웅덩이가 넓게 퍼진다 (CSS 가 이 값으로 크기를 정한다)
     pan.style.setProperty('--melt', butterMelt(state).toFixed(2));
   }
 
