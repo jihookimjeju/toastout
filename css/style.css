@@ -55,10 +55,11 @@ body {
 .title {
   font-family: var(--font-hand);
   font-weight: 700;
-  font-size: 3.4rem;
-  line-height: 1;
+  font-size: clamp(2.1rem, 10vw, 2.8rem); /* 제목이 길어져서 휴대폰에서 두 줄로 고르게 */
+  line-height: 1.1;
   margin: 8px 0 0;
   letter-spacing: -1px;
+  text-wrap: balance;
 }
 
 .tagline {

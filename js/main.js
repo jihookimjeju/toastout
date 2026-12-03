@@ -22,8 +22,8 @@ const myToast = { profile: null, bake: null, recipes: [], layers: [], sandwich: 
 
 // 문구·그림을 brand.js / art.js 에서 채운다 (HTML 에 같은 글을 두 번 적지 않도록)
 function fill() {
-  document.title = `${BRAND.name} — 나만의 회복 토스트 레시피`;
-  $('#title').textContent = BRAND.name;
+  document.title = `${BRAND.title} — ${BRAND.name}`;
+  $('#title').textContent = BRAND.title;
   $('#tagline').textContent = BRAND.tagline;
   $('#hero').src = ART.luckyToast;
   $('#question').textContent = BRAND.question;
