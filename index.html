@@ -33,7 +33,20 @@
     <section data-screen="me" class="screen me" hidden>
       <p id="me-heading" class="me-heading"></p>
       <h2 id="me-title" class="me-title"></h2>
-      <img id="me-toast" class="me-toast" alt="두 팔을 든 토스트 친구">
+      <!-- 토스트 꾸미기 판 -->
+      <div id="decor-board" class="decor-board">
+        <img id="me-toast" class="me-toast" alt="두 팔을 든 토스트 친구" draggable="false">
+        <div id="decor-layer" class="decor-layer"></div>
+      </div>
+      <div id="decor-tools" class="decor-tools" hidden>
+        <button type="button" data-act="smaller"></button>
+        <button type="button" data-act="bigger"></button>
+        <button type="button" data-act="rotate"></button>
+        <button type="button" data-act="remove"></button>
+      </div>
+      <p id="decor-label" class="decor-label"></p>
+      <div id="decor-tray" class="decor-tray"></div>
+      <button id="decor-clear" class="btn-sub decor-clear" type="button"></button>
       <form id="me-form" class="sheet" autocomplete="off">
         <div class="card card-name">
           <label for="me-name"></label>

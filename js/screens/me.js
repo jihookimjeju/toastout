@@ -3,6 +3,7 @@ import { BRAND } from '../brand.js';
 import { ART } from '../art.js';
 import { cleanProfile, isReady, toastTitle, LIMITS, EMPTY_PROFILE } from '../profile.js';
 import { loadDraft, saveDraft } from '../draft.js';
+import { setupDecorate } from './decorate.js';
 
 const DRAFT_KEY = 'toastout:me';
 
@@ -26,6 +27,8 @@ export function setupMe({ onNext, onBack }) {
     if (label) label.textContent = T.labels[key];
   }
 
+  const decor = setupDecorate();
+
   const draft = loadDraft(DRAFT_KEY, EMPTY_PROFILE);
   for (const key of Object.keys(LIMITS)) form.elements[key].value = draft[key];
 
@@ -40,7 +43,7 @@ export function setupMe({ onNext, onBack }) {
   form.addEventListener('input', refresh);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (isReady(read())) onNext(read());
+    if (isReady(read())) onNext({ profile: read(), decor: decor.get() });
   });
   document.querySelector('#me-back').addEventListener('click', onBack);
   refresh();

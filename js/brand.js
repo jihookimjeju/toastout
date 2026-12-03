@@ -25,5 +25,10 @@ export const BRAND = {
     },
     next: '프라이팬으로 →',
   },
+  decor: {
+    label: '토핑을 눌러 토스트를 꾸며 주세요',
+    tools: { smaller: '작게', bigger: '크게', rotate: '돌리기', remove: '빼기' },
+    clear: '다 떼기',
+  },
   comingSoon:'다음 화면은 지금 굽는 중이에요… 🍞',
 };
