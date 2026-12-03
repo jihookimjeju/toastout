@@ -91,7 +91,9 @@ export const BRAND = {
   },
   stack: {
     heading: '나만의 토스트 쌓기',
-    guide: '담아 온 재료를 눌러\n구운 빵 위에 올려 보세요.',
+    guide: '담아 온 재료를 눌러 빵 위에 올리고,\n쌓는 순서도 마음대로 바꿔 보세요.',
+    lidOn: '🍞 빵 하나 더 얹어 샌드위치로',
+    lidOff: '🍞 위에 얹은 빵 내리기',
     picked: (n, total) => `${n} / ${total} 올렸어요`,
     orderTitle: '쌓은 순서 (위에 있을수록 위층)',
     up: '위로',

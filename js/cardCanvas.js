@@ -1,7 +1,7 @@
 // 완성 레시피 카드를 캔버스에 그린다 → 화면에 보여 주고, 그대로 이미지로 저장한다.
 import { ART } from './art.js';
 import { INGREDIENT_BY_KIND } from './ingredients.js';
-import { layerPlace } from './stack.js';
+import { layerPlace, TOP_BREAD } from './stack.js';
 import { wrapText } from './recipeCard.js';
 
 const W = 1080; // 휴대폰 사진 크기에 맞춘 너비
@@ -56,7 +56,7 @@ async function loadFonts(content) {
 const TOAST_MARGIN = 0.12;
 
 /** 구운 빵 + 쌓은 재료만 그린 캔버스 (카드의 접시 위 · 뿌수기 화면에 같이 쓴다) */
-function paintToast(bread, icons, layers, doneness, bw) {
+function paintToast(bread, icons, layers, doneness, bw, sandwich = false) {
   if (!bread) return null;
   const bh = (bw * bread.naturalHeight) / bread.naturalWidth;
   const m = Math.round(bw * TOAST_MARGIN);
@@ -79,19 +79,27 @@ function paintToast(bread, icons, layers, doneness, bw) {
     g.drawImage(img, -w / 2, -h / 2, w, h);
     g.restore();
   });
+  if (sandwich) {
+    // 샌드위치 윗빵: 쌓기 화면과 같은 자리 · 같은 구움 정도
+    g.save();
+    g.translate(cx + (bw * TOP_BREAD.dx) / 100, cy + (bh * TOP_BREAD.dy) / 100);
+    g.rotate((TOP_BREAD.rot * Math.PI) / 180);
+    g.drawImage(bakedBread(bread, doneness), -bw / 2, -bh / 2, bw * TOP_BREAD.size, bh * TOP_BREAD.size);
+    g.restore();
+  }
   return c;
 }
 
 /** 완성 토스트 그림만 따로 (뿌수기 화면용). 빵 그림을 못 불러오면 null */
-export async function drawToast({ layers = [], doneness = 50 }, width = 600) {
+export async function drawToast({ layers = [], doneness = 50, sandwich = false }, width = 600) {
   const [bread, ...icons] = await Promise.all([
     loadImage(ART.bread),
     ...layers.map((r) => loadImage(INGREDIENT_BY_KIND[r.kind].src)),
   ]);
-  return paintToast(bread, icons, layers, doneness, width);
+  return paintToast(bread, icons, layers, doneness, width, sandwich);
 }
 
-export async function drawRecipeCard(content, { layers, doneness }) {
+export async function drawRecipeCard(content, { layers, doneness, sandwich = false }) {
   await loadFonts(content);
   const [bread, ...icons] = await Promise.all([
     loadImage(ART.bread),
@@ -128,7 +136,7 @@ export async function drawRecipeCard(content, { layers, doneness }) {
   g.lineWidth = 6;
   g.strokeStyle = COLOR.ink;
   g.stroke();
-  const toast = paintToast(bread, icons, layers, doneness, plate * 0.66);
+  const toast = paintToast(bread, icons, layers, doneness, plate * 0.66, sandwich);
   if (toast) g.drawImage(toast, cx - toast.width / 2, cy - toast.height / 2);
   y += plate + 40;
 

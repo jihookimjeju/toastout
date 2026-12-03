@@ -212,7 +212,7 @@ export function setupCrush({ onBack, onAgain }) {
       toastUrl = '';
       reset();
       try {
-        const canvas = await drawToast({ layers: myToast.layers ?? [], doneness: myToast.bake?.doneness ?? 50 });
+        const canvas = await drawToast({ layers: myToast.layers ?? [], doneness: myToast.bake?.doneness ?? 50, sandwich: myToast.sandwich });
         if (id !== drawId) return;
         if (!canvas) throw new Error('no bread');
         toastUrl = canvas.toDataURL('image/png');

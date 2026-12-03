@@ -56,7 +56,7 @@ export function setupCard({ onCrush, onAgain, onBack }) {
       state.hidden = false;
       try {
         const content = cardContent(myToast);
-        const drawn = await drawRecipeCard(content, { layers: myToast.layers, doneness: myToast.bake?.doneness ?? 50 });
+        const drawn = await drawRecipeCard(content, { layers: myToast.layers, doneness: myToast.bake?.doneness ?? 50, sandwich: myToast.sandwich });
         if (id !== drawId) return;
         canvas = drawn;
         img.src = canvas.toDataURL('image/png');

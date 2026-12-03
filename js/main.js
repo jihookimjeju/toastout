@@ -17,7 +17,7 @@ const go = (id) => {
 };
 
 // 지금 만들고 있는 나의 토스트. 화면을 지날 때마다 채워진다.
-const myToast = { profile: null, bake: null, recipes: [], layers: [], lucky: null };
+const myToast = { profile: null, bake: null, recipes: [], layers: [], sandwich: false, lucky: null };
 
 // 문구·그림을 brand.js / art.js 에서 채운다 (HTML 에 같은 글을 두 번 적지 않도록)
 function fill() {
@@ -52,8 +52,9 @@ const bake = setupBake({
 });
 
 const stack = setupStack({
-  onNext: ({ layers, lucky }) => {
+  onNext: ({ layers, sandwich, lucky }) => {
     myToast.layers = layers;
+    myToast.sandwich = sandwich;
     myToast.lucky = lucky;
     card.show(myToast);
     go('card');
