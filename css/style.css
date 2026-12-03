@@ -277,7 +277,7 @@ body {
 .crush { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; overflow-x: clip; /* 벌어진 두 쪽 · 손이 화면 옆으로 삐져나가도 가로 스크롤이 안 생기게 */ }
 .crush-stage {
   position: relative;
-  width: 86%;
+  width: 66%; /* 양옆에 주먹이 들어올 자리를 남긴다 */
   margin: 8px 0;
   touch-action: none; /* 누르는 동안 화면이 밀리거나 확대되지 않게 */
   user-select: none;
@@ -306,20 +306,20 @@ body {
 .crush-half { position: absolute; inset: 0; background-size: 100% 100%; }
 .crush-hand {
   position: absolute;
-  top: 34%;
-  width: 40%;
+  top: 36%;
   opacity: 0;
   transition: transform 0.35s cubic-bezier(.3,1.4,.6,1), opacity 0.2s;
 }
-.is-left .crush-hand { left: -9%; transform: translateX(-70%); }
-.is-right .crush-hand { right: -9%; transform: scaleX(-1) translateX(-70%); }
+/* 두 그림의 팔 길이가 달라서, 주먹 크기가 같아 보이게 너비를 따로 준다. 주먹이 빵 끝을 살짝 덮는 자리 */
+.is-left .crush-hand { left: -22%; width: 42%; transform: translateX(-70%); }
+.is-right .crush-hand { right: -34%; width: 54%; transform: translateX(70%); }
 .is-gripping .crush-hand { opacity: 1; }
 .is-gripping .is-left .crush-hand { transform: none; }
-.is-gripping .is-right .crush-hand { transform: scaleX(-1); }
+.is-gripping .is-right .crush-hand { transform: none; }
 /* 다 찢어지면 두 손이 두 쪽을 양옆으로 확 벌린다 */
 .crush-stage.is-broken .crush-side { transition: transform 0.45s cubic-bezier(.2,1.5,.5,1); }
-.crush-stage.is-broken .is-left { transform: translate(-30%, 3%) rotate(-14deg); }
-.crush-stage.is-broken .is-right { transform: translate(30%, 3%) rotate(14deg); }
+.crush-stage.is-broken .is-left { transform: translate(-15%, 3%) rotate(-12deg); }
+.crush-stage.is-broken .is-right { transform: translate(15%, 3%) rotate(12deg); }
 .crush-bits { position: absolute; inset: 0; pointer-events: none; }
 .crush-crumb { position: absolute; width: 9px; height: 7px; border-radius: 40%; background: var(--toast-dark); }
 .crush-crumb.is-soft { width: 6px; height: 6px; background: var(--toast); }

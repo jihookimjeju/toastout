@@ -7,7 +7,8 @@ export const ART = {
   bread: 'assets/bread.webp',
   pan: 'assets/pan.webp',
   spatula: 'assets/spatula.webp',
-  hand: 'assets/hand.svg', // 뿌수기에서 토스트를 잡는 손
+  handLeft: 'assets/hand-left.webp', // 뿌수기에서 토스트 양쪽을 잡는 주먹
+  handRight: 'assets/hand-right.webp',
   creamCheese: 'assets/cream-cheese.webp',
   dog: 'assets/dog.webp',
   greenSwirl: 'assets/green-swirl.webp',

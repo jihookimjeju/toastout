@@ -26,7 +26,8 @@ export function setupCrush({ onBack, onAgain }) {
   retry.textContent = T.again;
   stage.setAttribute('aria-label', T.hold);
   toastImg.alt = T.alt;
-  for (const hand of stage.querySelectorAll('.crush-hand')) hand.src = ART.hand;
+  stage.querySelector('.is-left .crush-hand').src = ART.handLeft;
+  stage.querySelector('.is-right .crush-hand').src = ART.handRight;
 
   let toastUrl = '';
   let drawId = 0;

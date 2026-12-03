@@ -4,7 +4,7 @@
 
 export const PRESS_SECONDS = 2.4; // 이만큼 당기면 와작
 export const CRACK_STEPS = 5; // 찢어지는 단계 (단계마다 바삭 소리 · 부스러기)
-export const TORN = { gap: 30, tilt: 14 }; // 다 찢어진 뒤 두 쪽이 벌어지는 정도 (% · 도)
+export const TORN = { gap: 15, tilt: 12 }; // 다 찢어진 뒤 두 쪽이 벌어지는 정도 (% · 도)
 
 export const press = (pressure, seconds) => (seconds > 0 ? Math.min(1, pressure + seconds / PRESS_SECONDS) : pressure);
 export const crackLevel = (pressure) => Math.min(CRACK_STEPS, Math.floor(pressure * CRACK_STEPS));
