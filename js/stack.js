@@ -36,10 +36,6 @@ export function layerPlace(position, kind) {
   return { dx, dy, rot, size: LAYER_SIZE[kind] ?? 0.5 };
 }
 
-// 샌드위치로 만들 때 맨 위에 얹는 빵. 위에서 내려다보면 재료가 다 가려지니
-// 살짝 비켜 돌려 얹어서 속 재료가 삐져나와 보이게 한다.
-export const TOP_BREAD = { dx: 17, dy: -15, rot: 13, size: 1 };
-
 export const LUCKY_CHANCE = 1; // 완성하면 늘 행운 토스트 (1 보다 작게 하면 그 확률로만 나온다)
 
 /** 행운 토스트가 나왔는지와 문구. rand 를 넣을 수 있어 테스트에서 결과를 정할 수 있다. */

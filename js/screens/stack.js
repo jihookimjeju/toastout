@@ -3,7 +3,7 @@ import { BRAND } from '../brand.js';
 import { ART } from '../art.js';
 import { INGREDIENT_BY_KIND, layerSrc } from '../ingredients.js';
 import { breadFilter } from '../bake.js';
-import { TOP_BREAD, toggleLayer, moveLayer, cleanOrder, layerPlace, drawLucky } from '../stack.js';
+import { toggleLayer, moveLayer, cleanOrder, layerPlace, drawLucky } from '../stack.js';
 import { LUCKY_PHRASES } from '../lucky.js';
 import { playFlip } from '../sound.js';
 
@@ -31,9 +31,7 @@ export function setupStack({ onNext, onBack }) {
   let recipes = [];
   let order = [];
   let result = null;
-  let sandwich = false;
   let breadLook = '';
-  const lidBtn = $('stack-lid');
 
   function render() {
     // 빵 위 재료: 올린 순서대로 겹친다 (나중 것이 위)
@@ -71,24 +69,6 @@ export function setupStack({ onNext, onBack }) {
         return li;
       }),
     );
-    // 샌드위치: 재료 위에 빵 한 장을 비켜 얹는다
-    if (sandwich) {
-      const lid = document.createElement('img');
-      lid.className = 'layer lid';
-      lid.src = ART.bread;
-      lid.alt = '위에 얹은 빵';
-      lid.draggable = false;
-      lid.style.width = `${TOP_BREAD.size * 100}%`;
-      lid.style.left = `${50 + TOP_BREAD.dx}%`;
-      lid.style.top = `${50 + TOP_BREAD.dy}%`;
-      lid.style.transform = `translate(-50%, -50%) rotate(${TOP_BREAD.rot}deg)`;
-      lid.style.filter = breadLook;
-      lid.addEventListener('click', toggleLid);
-      board.append(lid);
-    }
-    lidBtn.textContent = sandwich ? T.lidOff : T.lidOn;
-    lidBtn.setAttribute('aria-pressed', String(sandwich));
-    lidBtn.hidden = order.length === 0;
     renderOrder();
     $('stack-picked').textContent = T.picked(order.length, recipes.length);
     done.disabled = order.length === 0;
@@ -127,13 +107,6 @@ export function setupStack({ onNext, onBack }) {
     row?.querySelector(delta > 0 ? '.so-up' : '.so-down')?.focus();
   }
 
-  function toggleLid() {
-    sandwich = !sandwich;
-    if (sandwich) playFlip();
-    render();
-  }
-  lidBtn.addEventListener('click', toggleLid);
-
   function toggle(index) {
     order = toggleLayer(order, index);
     render();
@@ -141,7 +114,7 @@ export function setupStack({ onNext, onBack }) {
 
   const finish = () => {
     lucky.hidden = true;
-    onNext({ layers: order.map((i) => recipes[i]), sandwich: sandwich && order.length > 0, lucky: result });
+    onNext({ layers: order.map((i) => recipes[i]), lucky: result });
   };
 
   done.addEventListener('click', () => {

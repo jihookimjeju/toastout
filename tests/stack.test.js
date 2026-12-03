@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TOP_BREAD, toggleLayer, moveLayer, cleanOrder, layerPlace, drawLucky, LUCKY_CHANCE, LAYER_SIZE } from '../js/stack.js';
+import { toggleLayer, moveLayer, cleanOrder, layerPlace, drawLucky, LUCKY_CHANCE, LAYER_SIZE } from '../js/stack.js';
 import { LUCKY_PHRASES } from '../js/lucky.js';
 import { INGREDIENTS } from '../js/ingredients.js';
 
@@ -44,12 +44,6 @@ test('쌓은 순서를 한 칸씩 위아래로 바꾼다 (끝에서는 그대로
   assert.equal(moveLayer(order, 2, 1), order);
   assert.equal(moveLayer(order, 0, -1), order);
   assert.deepEqual(order, [4, 1, 2]); // 원래 배열은 건드리지 않는다
-});
-
-test('샌드위치 윗빵은 아랫빵과 같은 크기로, 살짝 비켜 얹는다 (속 재료가 보이게)', () => {
-  assert.equal(TOP_BREAD.size, 1);
-  assert.ok(Math.abs(TOP_BREAD.dx) + Math.abs(TOP_BREAD.dy) > 0);
-  assert.ok(Math.abs(TOP_BREAD.dx) <= 25 && Math.abs(TOP_BREAD.dy) <= 25);
 });
 
 test('잼은 빵 위에 올릴 때 짜 올린 모양 그림을 쓰고, 다른 재료는 카드 그림 그대로', async () => {

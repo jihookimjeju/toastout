@@ -102,7 +102,7 @@ export function setupEat({ onBack, onAgain }) {
       $('bag-name').textContent = toastTitle(myToast.profile?.name ?? '');
       guide.textContent = T.packing;
       try {
-        const toast = await drawToast({ layers: myToast.layers ?? [], doneness: myToast.bake?.doneness ?? 50, sandwich: myToast.sandwich });
+        const toast = await drawToast({ layers: myToast.layers ?? [], doneness: myToast.bake?.doneness ?? 50 });
         if (id !== drawId) return;
         if (!toast) throw new Error('no bread');
         canvas.width = toast.width;
