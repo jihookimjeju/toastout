@@ -7,7 +7,7 @@ export const INGREDIENTS = [
   {
     kind: 'cheese', name: '치즈', src: ART.cheese, theme: '쭉 늘어지게 쉬기',
     examples: [
-      { when: '머리가 꽉 찼을 때', how: '알람 없이 30분 낮잠 자기' },
+      { when: '정신이 없고 머리가 멍할 때', how: '잠을 푹, 많이 자기' },
       { when: '주말인데도 쉬는 것 같지 않을 때', how: '아무 약속 없는 반나절 만들기' },
     ],
   },
@@ -15,7 +15,7 @@ export const INGREDIENTS = [
     kind: 'ham', name: '햄', src: ART.ham, theme: '든든하게 채우기',
     examples: [
       { when: '끼니를 대충 때우고 있을 때', how: '좋아하는 밥집에 혼자 가서 천천히 먹기' },
-      { when: '기운이 바닥났을 때', how: '따뜻한 국물 한 그릇' },
+      { when: '기운이 바닥났을 때', how: '맛있는 거 먹으면서 푹 쉬기' },
     ],
   },
   {
@@ -63,7 +63,7 @@ export const INGREDIENTS = [
   {
     kind: 'cream-cheese', name: '크림치즈', src: ART.creamCheese, theme: '포근한 사람들',
     examples: [
-      { when: '혼자인 것 같을 때', how: '편한 친구에게 안부 문자 보내기' },
+      { when: '재미있는 게 하나도 없을 때', how: '다른 사람이 좋아하는 것 같이 좋아해 보기. 신나서 말하는 얘기를 듣다 보면 나도 신나요' },
       { when: '말할 데가 없을 때', how: '믿는 사람에게 "나 요즘 좀 지쳐" 말해 보기' },
     ],
   },
