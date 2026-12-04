@@ -17,7 +17,7 @@ const toast = {
 test('카드 내용: 제목 · 빈 칸은 빼고 · 재료 이름 · 행운 문구 · 날짜', () => {
   const c = cardContent(toast, new Date(2026, 11, 3));
   assert.equal(c.title, '바삭 토스트');
-  assert.deepEqual(c.facts, [['구움 정도', '노릇노릇'], ['특징', '겉바속촉'], ['왜 번아웃이 왔나요?', '일이 몰려서']]);
+  assert.deepEqual(c.facts, [['구움 정도', '노릇노릇'], ['특징', '겉바속촉'], ['왜 토스트처럼 구워졌나요?', '일이 몰려서']]);
   assert.deepEqual(c.recipes.map((r) => r.name), ['달걀', '토마토']);
   assert.equal(c.lucky, '오늘도 잘했어요.');
   assert.equal(c.footer, '토스트아웃 · 2026.12.03');

@@ -9,7 +9,7 @@ export function cardContent(myToast, today = new Date()) {
     ['구움 정도', myToast.bake?.levelName],
     ['특징', p.feature],
     ['맛', p.taste],
-    ['왜 번아웃이 왔나요?', p.why],
+    ['왜 토스트처럼 구워졌나요?', p.why],
   ].filter(([, v]) => v);
   const recipes = (myToast.layers ?? []).map((r) => ({
     kind: r.kind,
