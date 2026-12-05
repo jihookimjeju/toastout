@@ -4,7 +4,7 @@ import { BRAND } from '../brand.js';
 import { drawToast } from '../cardCanvas.js';
 import { toastTitle } from '../profile.js';
 import { BITE_RADIUS, biteShape, opaqueCount, opaquePoints, planBite, eatenRatio, isEaten } from '../eat.js';
-import { playCrunch, playFlip } from '../sound.js';
+import { loadChew, playChew, playFlip } from '../sound.js';
 
 export function setupEat({ onBack, onAgain }) {
   const $ = (id) => document.getElementById(id);
@@ -44,7 +44,7 @@ export function setupEat({ onBack, onAgain }) {
       g.fill();
     }
     g.restore();
-    playCrunch(0.3);
+    playChew(0.4);
     navigator.vibrate?.(12);
     const ratio = eatenRatio(start, opaqueCount(pixels()));
     meter.style.width = `${ratio * 100}%`;
@@ -56,7 +56,7 @@ export function setupEat({ onBack, onAgain }) {
     eating = false;
     stage.classList.add('is-finished'); // 남은 부스러기는 사르르 사라진다
     meter.style.width = '100%';
-    playCrunch(0.6);
+    playChew(1);
     guide.textContent = '';
     done.textContent = T.done;
     done.hidden = false;
@@ -78,6 +78,7 @@ export function setupEat({ onBack, onAgain }) {
   take.addEventListener('click', () => {
     // 지퍼백에서 꺼내기: 지퍼백은 아래로 내려가고 토스트만 남는다
     playFlip();
+    loadChew(); // 첫 입 전에 씹는 소리를 받아 둔다
     stage.classList.remove('is-packed');
     stage.classList.add('is-eating');
     take.hidden = true;
