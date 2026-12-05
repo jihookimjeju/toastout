@@ -1,4 +1,4 @@
-// 짧은 효과음. 소리 파일 없이 브라우저에서 바로 만든다 (지글지글 = 걸러 낸 잡음).
+// 짧은 효과음. 먹는 소리만 실제 녹음(assets/toast-crunch.mp3)이고, 나머지는 브라우저에서 바로 만든다 (지글지글 = 걸러 낸 잡음).
 // 브라우저는 사람이 화면을 누른 뒤에만 소리를 낼 수 있어서, 처음 누를 때 소리 장치를 만든다.
 import { loadDraft, saveDraft } from './draft.js';
 import { crackleClicks } from './crackle.js';
@@ -73,6 +73,46 @@ export function playFlip() {
   osc.connect(gain).connect(ac.destination);
   osc.start();
   osc.stop(ac.currentTime + 0.16);
+}
+
+// ── 진짜로 씹는 소리 ──
+// 탄 토스트를 실제로 씹으며 녹음한 소리 (cogitollc, "Crunch sounds (burnt toast)", CC0)
+// https://opengameart.org/content/crunch-sounds-burnt-toast
+const CHEW_URL = new URL('../assets/toast-crunch.mp3', import.meta.url);
+let chewBuffer = null;
+let chewLoading = null;
+
+/** 녹음 파일을 미리 받아 둔다. 처음 베어 물 때 기다리지 않게 지퍼백에서 꺼낼 때 부른다. */
+export function loadChew() {
+  const ac = audio();
+  if (!ac || chewBuffer || chewLoading) return chewLoading;
+  chewLoading = fetch(CHEW_URL)
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))))
+    .then((data) => new Promise((ok, fail) => ac.decodeAudioData(data, ok, fail))) // 옛 사파리는 콜백 방식만 된다
+    .then((buf) => (chewBuffer = buf))
+    .catch(() => (chewLoading = null)); // 못 받으면 다음에 다시, 그동안은 만든 소리로
+  return chewLoading;
+}
+
+/**
+ * 한 입 '와삭' — 실제 녹음을 틀되, 매번 같은 소리로 들리지 않게 빠르기 · 크기를 조금씩 바꾼다.
+ * intensity 0~1: 클수록 크게. 녹음이 아직 없으면 만든 소리(playCrunch)로 대신한다.
+ */
+export function playChew(intensity = 0.5) {
+  const ac = muted ? null : audio();
+  if (!ac) return;
+  if (!chewBuffer) {
+    loadChew();
+    playCrunch(intensity);
+    return;
+  }
+  const src = ac.createBufferSource();
+  src.buffer = chewBuffer;
+  src.playbackRate.value = 0.9 + Math.random() * 0.22; // 0.9 ~ 1.12 배
+  const gain = ac.createGain();
+  gain.gain.value = 0.6 + intensity * 0.4;
+  src.connect(gain).connect(ac.destination);
+  src.start();
 }
 
 /**
